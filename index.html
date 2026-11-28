@@ -13,7 +13,7 @@
 <style>
 :root{--ac:#facc15;--acs:rgba(250,204,21,.18);--acx:#1a1400;--bg:#071a33;--bgo:rgba(7,26,51,.88);--card:#0f2a4d;--tx:#eef5ff;--mut:#9fb4d1;--bd:#1d3f6b;--ok:#4ade80;--wn:#fbbf24;--er:#f87171;
 --st1:#14467a;--st2:#0a2547;--sh:0 8px 28px rgba(0,0,0,.35);--r:24px;color-scheme:dark}
-:root[data-theme="light"]{--acs:rgba(250,204,21,.18);--bg:#fffbea;--bgo:rgba(255,251,234,.88);--card:#fff;--tx:#141a26;--mut:#6b7385;--bd:#e3e8f1;--ok:#16a34a;--wn:#d97706;--er:#dc2626;--st1:#fff3b8;--st2:#ffe27a;--sh:0 8px 28px rgba(30,50,90,.08);color-scheme:light}
+:root[data-theme="light"]{--acs:rgba(245,200,66,.2);--bg:#ffffff;--bgo:rgba(255,255,255,.9);--card:#fff;--tx:#141a26;--mut:#6b7385;--bd:#e3e8f1;--ok:#16a34a;--wn:#d97706;--er:#dc2626;--st1:#eaf4ff;--st2:#cfe3fb;--sh:0 8px 28px rgba(30,50,90,.08);color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
@@ -132,6 +132,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
 .rv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rv img{width:100%;border-radius:14px}
 .inc summary{font-weight:700;cursor:pointer}.inc ul{margin:10px 0 0;padding-left:18px;font-size:14px;line-height:1.6}
 @media(min-width:760px){.wk{grid-template-columns:repeat(3,1fr)}}
+.vipt{font-size:.55em;font-weight:700;color:var(--ac);white-space:nowrap;vertical-align:middle}
+#tag{font-size:clamp(18px,5.6vw,40px);white-space:nowrap}
+.vipb{border:1.5px solid var(--ac);background:linear-gradient(135deg,var(--card),rgba(245,200,66,.12))}
+.nite{color:var(--ac)}
+:root[data-theme="light"] .nite,:root[data-theme="light"] .vipt{color:#b8860b}
+.bub{max-width:92%!important;font-size:12.5px!important;padding:6px 12px!important}
 </style></head><body>
 <header class="hd"><div class="br" data-go="home"><span class="lg" id="lg0" style="background:none;overflow:hidden"><img src="logo-w.jpg" alt="" style="width:32px;height:32px;border-radius:10px"></span><b id="brand"></b></div>
 <nav class="nav"><a data-go="services">Услуги</a><a data-sc="how">Как это работает</a><a data-go="contacts">Связаться</a></nav>
@@ -141,7 +147,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
 <section id="p-home">
  <div class="hg"><div class="hl">
  <h1 id="tag"></h1><p class="sub">Выберите вид уборки и площадь — стоимость посчитается сразу.</p>
- <div class="c stage"><div id="stg"><canvas id="cv"></canvas></div><div class="bub" id="bub"></div><button class="rb" id="rst" aria-label="Повернуть заново">⟳</button><p class="hint">Потяните, чтобы повернуть</p>
+ <div class="c stage"><div id="stg"><canvas id="cv"></canvas></div><div class="bub" id="bub"></div><button class="rb" id="rst" aria-label="Повернуть заново">⟳</button><p class="hint">Потрите пятна пальцем ✨ Потяните, чтобы повернуть</p>
   <div class="dock" id="items"></div></div></div>
  <div class="hr"><div class="c"><h3 id="itn" style="font-size:19px"></h3><p id="isel" style="font-size:13px;margin:-4px 0 10px"></p><div class="seg" id="sizes"></div>
   <div id="m2box" class="hid"><label class="lab" for="m2in">Площадь квартиры, м²</label><input id="m2in" type="number" inputmode="numeric" min="10" max="1000" placeholder="Например, 54"></div>
@@ -152,6 +158,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
   <div class="pbox"><small id="pnote">Предварительно</small><b id="pv"></b></div>
   <button class="btn" id="add">Добавить в заказ →</button></div>
  <div class="c" id="gteaser"><div class="gt"><span class="em">🧽</span><div><h3 style="margin:0">Есть свободная минутка?</h3><p id="gtn"></p></div></div><button class="btn s" id="gplay" style="margin-top:10px">Поиграть</button></div></div></div>
+ <h2 id="vip">👑 VIP-сервис</h2>
+ <div class="c vipb"><p style="margin:0 0 8px">Для тех, кто ценит время, приватность и безупречный результат.</p>
+ <ul class="adv"><li>👤 Закреплённый клинер и персональный менеджер</li><li>🌿 Гипоаллергенная эко-химия, безопасная для детей и животных</li><li>🧤 Униформа, бахилы, аккуратность в каждой детали</li><li>📸 Фотоотчёт после уборки</li><li>🔒 Конфиденциальность: договор о неразглашении, уборка в ваше отсутствие</li><li>🔑 Хранение ключей</li><li>📅 Абонемент с приоритетной записью</li><li>🎁 Подарочные сертификаты</li></ul>
+ <button class="btn" data-k2="vip" style="margin-top:10px">Рассчитать VIP-уборку →</button></div>
  <h2 id="about">О нас</h2>
  <div class="c about"><img src="logo-s.jpg" alt="" style="width:84px;height:84px;max-width:84px;border-radius:20px;flex:none;object-fit:cover"><div><p style="margin:0 0 8px"><b>Royal Duck Cleaning</b> — клининг в Петербурге с 2020 года. Компанию основал бывший уборщик, который знает работу изнутри.</p>
  <ul class="adv"><li>🕐 Работаем круглосуточно</li><li>👑 Строгий контроль качества</li><li>🔁 Не понравилось — бесплатно переделаем</li><li>🧴 Профессиональное оборудование и средства</li><li>🎓 Обученные уборщики</li></ul></div></div>
@@ -259,24 +269,25 @@ var CFG={url:"",key:""};
 var SB=!!(CFG.url&&CFG.key);if(SB)CFG.url=CFG.url.replace(/\/+$/,"");
 /* ======================================================================== */
 
-try{if(localStorage.getItem("theme")=="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}
+try{if(localStorage.getItem("theme2")!="dark")document.documentElement.setAttribute("data-theme","light")}catch(e){document.documentElement.setAttribute("data-theme","light")}
 var SHAPES={sofa:"Диван",chair:"Кресло",stool:"Стул",mat:"Матрас",rug:"Ковёр",other:"Другое (пуф)"};
-var ICON={duck:"🦆",bucket:"🪣",window:"🪟",sofa:"🛋️",chair:"✨",stool:"🪟",mat:"🧱",rug:"🧶",other:"🏢",lamp:"💡"};
+var ICON={duck:"🐥",vip:"👑",bucket:"🪣",window:"🪟",sofa:"🛋️",chair:"✨",stool:"🪟",mat:"🧱",rug:"🧶",other:"🏢",lamp:"💡"};
 var KINDS={friendly:"Дружелюбный",sleepy:"Сонный диван",funny:"Озорной диван",plain:"Мебель без лица и рук"};
 var CHCOL=["#4c5058","#b9bec8","#cdbba8","#9fb3cc","#a9c6b2","#d6b3c0"];
 var ACC=["#2563eb","#8b5cf6","#2f9e7a","#f97316","#db2777","#1e2f4d"];
-var DEF={brand:"Royal Duck",city:"Санкт-Петербург",phone:"",tagline:"Королевская\nчистота.",
+var DEF={brand:"Royal Duck",city:"Санкт-Петербург",phone:"",tagline:"Королевская чистота",
  area:"Санкт-Петербург и Ленинградская область",hours:"Работаем круглосуточно. Своё профессиональное оборудование и средства. Не понравилось — бесплатно переделаем.",
- accent:"#facc15",trip:0,dirty:20,min:0,out:0,
+ accent:"#fccc00",trip:0,dirty:20,min:0,out:0,
  items:[{k:"keep",n:"Поддерживающая",shape:"duck",two:0,m2:[90,120],s:[["м²",0]]},
+  {k:"vip",n:"VIP-уборка",shape:"vip",two:0,m2:[300,300],s:[["м²",0]]},
   {k:"gen",n:"Генеральная",shape:"chair",two:0,m2:[200,200],s:[["м²",0]]},
   {k:"rem",n:"После ремонта",shape:"bucket",two:0,m2:[200,200],s:[["м²",0]]},
   {k:"win",n:"Окна",shape:"window",two:0,s:[["Створка",500],["Балконный блок",1500]]},
   {k:"dry",n:"Химчистка мебели",shape:"sofa",two:0,s:[["Диван 2-местный",3000],["Диван 3-местный",4000],["Угловой диван",5000],["Кресло",1500]]},
   {k:"mat",n:"Химчистка матраса",shape:"mat",two:0,s:[["Односпальный",2500],["Двуспальный",3500]]}],
  ext:[["Холодильник внутри",700],["Духовка внутри",700],["Микроволновка внутри",400],["Вытяжка",600],["Шкафы внутри",800],["Мытьё балкона",1500],["Люстра",500]],
- slots:{from:0,to:24,len:3,days:14,lead:2,crews:2,off:[],closed:[]},
- game:{on:false,disc:5,texts:["","","",""]},
+ slots:{from:1,to:25,len:2,days:14,lead:2,crews:2,off:[],closed:[]},
+ game:{on:true,disc:5,texts:["Кря! Помогите отмыть диван — водите пальцем по пятнам.","Уже лучше, продолжайте!","Почти блестит, ещё чуть-чуть!","Королевская чистота! 👑"]},
  char:{color:"#7cc4f5",kind:"friendly",lines:true}};
 
 var SET=DEF,ITEMS=DEF.items,EXT=DEF.ext;
@@ -306,7 +317,7 @@ function intIn(v,a,b,def){var n=Math.round(Number(v));return(v!==""&&v!=null&&is
 
 /* ---------- чистка настроек ---------- */
 function cleanSlots(x){var D=DEF.slots,o={};x=(x&&typeof x=="object")?x:{};
- o.from=intIn(x.from,0,23,D.from);o.len=intIn(x.len,1,8,D.len);o.to=intIn(x.to,1,24,D.to);
+ o.from=intIn(x.from,0,23,D.from);o.len=intIn(x.len,1,8,D.len);o.to=intIn(x.to,1,25,D.to);
  if(o.to<o.from+o.len){o.from=D.from;o.to=D.to;o.len=D.len}
  o.days=intIn(x.days,1,60,D.days);o.lead=intIn(x.lead,0,72,D.lead);o.crews=intIn(x.crews,1,20,D.crews);
  o.off=[];(Array.isArray(x.off)?x.off:[]).forEach(function(w){w=Number(w);if(w>=0&&w<=6&&w%1===0&&o.off.indexOf(w)<0)o.off.push(w)});if(o.off.length>=7)o.off=[];
@@ -415,7 +426,7 @@ function pillow(w,h,d,p){
  g.computeVertexNormals();return g}
 function shade(h,f){var n=parseInt(h.slice(1),16),r=Math.min(255,Math.round((n>>16)*f)),g=Math.min(255,Math.round(((n>>8)&255)*f)),b=Math.min(255,Math.round((n&255)*f));return(r<<16)|(g<<8)|b}
 function lam(c){return new THREE.MeshLambertMaterial({color:c})}
-var SCALE={duck:1.25,bucket:1.3,window:1.15,sofa:1,chair:1.55,stool:1.75,mat:1.2,rug:1.05,other:1.6};
+var SCALE={duck:.95,vip:.95,bucket:1.3,window:1.15,sofa:1,chair:1.55,stool:1.75,mat:1.2,rug:1.05,other:1.6};
 
 function mascot(shape,o){
  var G=new THREE.Group(),meshes=[],eyes=[],hands=[],col=o.color,kind=o.kind;
@@ -468,20 +479,23 @@ function mascot(shape,o){
  }else if(shape=="rug"){
   P(pillow(3.7,.14,2.6,.3),body,0,.09,0);P(pillow(3.1,.16,2,.3),soft,0,.1,0);
   face(0,.2,.5,1.1,true);hand(-2,.1,.5,-1);hand(2,.1,.5,1)
- }else if(shape=="duck"){
-  var yel=new THREE.MeshPhongMaterial({color:0xfacc15,shininess:60,specular:0x664400}),org=new THREE.MeshPhongMaterial({color:0xf97316,shininess:50}),
+ }else if(shape=="duck"||shape=="vip"){
+  var yel=new THREE.MeshLambertMaterial({color:0x322600,emissive:0xa78b00}),org=new THREE.MeshLambertMaterial({color:0x281405,emissive:0xa44a0a}),
       red=new THREE.MeshPhongMaterial({color:0xdc2626,shininess:30}),wht=lam(0xffffff),gold=new THREE.MeshPhongMaterial({color:0xf5c542,shininess:100,specular:0xfff3c4});
   var bd=P(new THREE.SphereGeometry(.95,32,24),yel,0,.85,0);bd.scale.set(1.25,.85,1);
   var tl=P(new THREE.ConeGeometry(.35,.6,20),yel,-1.15,1.15,0);tl.rotation.z=1.1;
   var hd=P(new THREE.SphereGeometry(.62,32,24),yel,.55,1.85,0);
   var bk=P(new THREE.SphereGeometry(.32,20,12),org,1.12,1.72,0);bk.scale.set(1.3,.42,.95);
   [-1,1].forEach(function(sd){var w=P(new THREE.SphereGeometry(.5,20,14),yel,-.1,.95,sd*.88);w.scale.set(1.2,.6,.28);w.rotation.z=.3});
-  var mo=new Date().getMonth(),win=(mo==11||mo<2);
-  if(win){var hat=P(new THREE.ConeGeometry(.5,.9,24),red,.45,2.62,0);hat.rotation.z=.45;
-   var rim=P(new THREE.TorusGeometry(.5,.11,10,28),wht,.52,2.28,0);rim.rotation.x=Math.PI/2;rim.rotation.y=.45;
-   P(new THREE.SphereGeometry(.14,14,10),wht,.05,2.98,0)}
-  else{var cr=P(new THREE.CylinderGeometry(.34,.34,.22,16,1,true),gold,.5,2.5,0);
-   for(var q=0;q<5;q++){var a=q/5*Math.PI*2;P(new THREE.ConeGeometry(.08,.22,8),gold,.5+Math.cos(a)*.34,2.71,Math.sin(a)*.34)}
+  var mo=new Date().getMonth(),win=(mo>=10||mo<2);
+  var cr=P(new THREE.CylinderGeometry(.34,.34,.22,16,1,true),gold,.5,2.5,0);
+  for(var q=0;q<5;q++){var a=q/5*Math.PI*2;P(new THREE.ConeGeometry(.08,.22,8),gold,.5+Math.cos(a)*.34,2.71,Math.sin(a)*.34)}
+  if(win){var rim=P(new THREE.TorusGeometry(.4,.09,10,28),wht,.5,2.84,0);rim.rotation.x=Math.PI/2;
+   var hat=P(new THREE.ConeGeometry(.4,.62,24),red,.3,3.08,0);hat.rotation.z=.75;
+   P(new THREE.SphereGeometry(.12,14,10),wht,.02,3.22,0)}
+  else{var blkg=new THREE.MeshPhongMaterial({color:0x111111,shininess:140,specular:0x777777});
+   [-1,1].forEach(function(sd){var gl=P(new THREE.CylinderGeometry(.13,.13,.03,24),blkg,.92,2.05,sd*.47);gl.rotation.x=Math.PI/2;gl.rotation.y=-sd*.75});
+   var br=P(new THREE.BoxGeometry(.04,.03,.55),blkg,1.04,2.1,0);
    [[-.35,.3],[-.55,.55],[-.2,.7]].forEach(function(b,q){P(new THREE.SphereGeometry(.08+q*.03,12,10),new THREE.MeshPhongMaterial({color:0xbfe8ff,transparent:true,opacity:.6,shininess:120}),b[0],2.3+b[1],0)})}
   [-1,1].forEach(function(sd){var eg=new THREE.Group();eg.position.set(.86,2.04,sd*.46);G.add(eg);var eb=new THREE.Mesh(new THREE.SphereGeometry(.11,20,16),new THREE.MeshPhongMaterial({color:0x111111,shininess:120,specular:0xffffff}));eb.scale.set(.8,1.1,.6);eg.add(eb);var hl=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),new THREE.MeshBasicMaterial({color:0xffffff}));hl.position.set(.03,.045,sd*.05);eg.add(hl);eyes.push(eg)});
   hand(-.1,.9,1.0,-1);hand(-.1,.9,-1.0,1)
@@ -533,7 +547,7 @@ function showShape(E,shape,opt){
  if(!E)return;opt=opt||{};
  while(E.G.children.length)E.G.remove(E.G.children[0]);
  E.m=mascot(shape,{color:opt.color||SET.char.color,kind:opt.kind||SET.char.kind});
- E.G.add(E.m.g);var k=E.m.sc;E.sh.scale.set(k*.95,k*.95,k*.95)}
+ E.G.add(E.m.g);var k=E.m.sc;E.sh.scale.set(k*.95,k*.95,k*.95);if(E===E1){E.dirt=[];clearTimeout(E.dt);E.dt=setTimeout(function(){addDirt(E)},120)}}
 function bindDrag(E,canRot,onTap){
  var cv=E.cv,sx=0;
  cv.addEventListener("pointerdown",function(e){if(!canRot())return;E.drag=true;E.lx=e.clientX;sx=e.clientX;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
@@ -556,6 +570,7 @@ var LINES={
  plain:[]};
 var SL={
  duck:["Поддерживающая: полы, пыль, кухня, санузел, мусор до 5 кг.","Кря! Раз в неделю — и дома всегда порядок.","Цена 90–120 ₽ за м², зависит от состояния."],
+ vip:["VIP-уборка: закреплённый клинер и персональный менеджер.","Гипоаллергенная эко-химия, униформа, бахилы, фотоотчёт.","Конфиденциально: договор о неразглашении."],
  chair:["Генеральная: моем всё, до плинтусов и решёток вентиляции.","Кухня, санузел, двери, батареи — всё блестит.","От 3 часов работы, от 200 ₽ за м²."],
  bucket:["После ремонта: пылесосим стены и потолок.","Удаляем клей, краску, цемент и затирку.","Вынесем мусор до 10 кг."],
  window:["Мою окна, рамы, подоконники и откосы.","Балконы тоже моем.","Без разводов, гарантируем."],
@@ -563,14 +578,43 @@ var SL={
  mat:["Химчистка матраса с двух сторон.","Убираем пятна и пылевых клещей."],
  other:["Выберите услугу — цена сразу внизу."]};
 var BH=null,LI=0;
-function say(txt){var b=$("bub");if(!b)return;b.textContent=txt;b.classList.add("on");clearTimeout(BH);BH=setTimeout(function(){b.classList.remove("on")},3800)}
+function say(txt){var b=$("bub");if(!b)return;b.textContent=txt;try{var it=$("items");b.style.top="auto";b.style.bottom=((it?it.offsetHeight:120)+44)+"px"}catch(e){}b.classList.add("on");clearTimeout(BH);BH=setTimeout(function(){b.classList.remove("on")},3800)}
 function sayNext(){var c=SET.char;if(!c.lines||c.kind=="plain")return;var sh=(typeof itm=="function"&&typeof cur!="undefined"&&itm(cur))?itm(cur).shape:"sofa",a=c.kind=="friendly"?(SL[sh]||LINES.friendly):(LINES[c.kind]||[]);if(!a.length)return;say(a[LI%a.length]);LI++}
 function resetView(E){if(!E)return;E.rot=.5;E.hop=1}
 
+
+/* ===== грязь на моделях: потри — станет чисто ===== */
+function addDirt(E){try{
+ if(!E||!E.m||typeof THREE.Box3=="undefined")return;E.S.updateMatrixWorld(true);
+ var box=new THREE.Box3().setFromObject(E.m.g),c=new THREE.Vector3(),sz=new THREE.Vector3();box.getCenter(c);box.getSize(sz);
+ var rc=new THREE.Raycaster(),n=0,tries=0,R=Math.max(sz.x,sz.y)*.075,cols=[0x5a3d22,0x6b4a2b,0x4a3a2a];
+ while(n<5&&tries<40){tries++;
+  var o=new THREE.Vector3(c.x+(Math.random()-.5)*sz.x*.8,c.y+(Math.random()-.4)*sz.y*.75,c.z+sz.z*3+4),dir=new THREE.Vector3(0,0,-1);
+  rc.set(o,dir);var hs=rc.intersectObjects(E.m.meshes,false);if(!hs.length||!hs[0].face)continue;
+  var h=hs[0],nm=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(nm.z<.25)continue;
+  var too=E.dirt.some(function(d){return d.p.distanceTo(h.point)<R*2.2});if(too)continue;
+  var g=new THREE.Group(),mat=new THREE.MeshBasicMaterial({color:cols[n%3],transparent:true,opacity:.85,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4});
+  for(var q=0;q<3;q++){var b=new THREE.Mesh(new THREE.CircleGeometry(R*(q?.45:1),18),mat);b.position.set(q?(Math.random()-.5)*R*1.6:0,q?(Math.random()-.5)*R*1.6:0,0);b.scale.set(1,.75+Math.random()*.4,1);b.rotation.z=Math.random()*3;g.add(b)}
+  E.S.add(g);g.position.copy(h.point).addScaledVector(nm,.02);g.lookAt(h.point.clone().add(nm));
+  h.object.attach(g);
+  E.dirt.push({g:g,mat:mat,v:1,p:h.point.clone()});n++}
+}catch(e){}}
+function rubDirt(E,x,y){try{
+ if(!E||!E.dirt||!E.dirt.length)return;var r=E.cv.getBoundingClientRect();if(!RC){RC=new THREE.Raycaster();VV=new THREE.Vector2()}
+ VV.set(((x-r.left)/r.width)*2-1,-((y-r.top)/r.height)*2+1);RC.setFromCamera(VV,E.C);E.S.updateMatrixWorld(true);
+ var live=E.dirt.filter(function(d){return d.v>0}),ms=[];live.forEach(function(d){d.g.children.forEach(function(m){m.userData.dd=d;ms.push(m)})});
+ var hs=RC.intersectObjects(ms,false);if(!hs.length)return;var d=hs[0].object.userData.dd;
+ d.v=Math.max(0,d.v-.34);d.mat.opacity=.85*d.v;if(d.v<=0){d.g.visible=false;E.hop=.6}
+ if(E.dirt.every(function(z){return z.v<=0})){say("Чисто! ✨ Так же чисто будет и у вас.");E.hop=1;clearTimeout(E.dt);E.dt=setTimeout(function(){if(E.m){E.dirt=[];addDirt(E)}},6000)}
+}catch(e){}}
+function initDirt(){if(!E1)return;var cv=E1.cv,dn=false;
+ cv.addEventListener("pointerdown",function(e){dn=true;rubDirt(E1,e.clientX,e.clientY)});
+ cv.addEventListener("pointermove",function(e){if(dn)rubDirt(E1,e.clientX,e.clientY)});
+ cv.addEventListener("pointerup",function(){dn=false});cv.addEventListener("pointercancel",function(){dn=false})}
 function init3d(){
  try{
   if(typeof THREE=="undefined")throw new Error("no three");
-  E1=mkEnv($("cv"));bindDrag(E1,function(){return true},sayNext);
+  E1=mkEnv($("cv"));bindDrag(E1,function(){return true},sayNext);initDirt();
   window.addEventListener("resize",function(){fit(E1);fit(E2)});
   requestAnimationFrame(tick);
  }catch(e){NO3D=true;E1=null;var st=$("stg");if(st)st.innerHTML='<div class="nogl" id="nogl">🧹</div>'}}
@@ -581,7 +625,7 @@ function paint(){
  var a=SET.accent,r=parseInt(a.slice(1,3),16),g=parseInt(a.slice(3,5),16),b=parseInt(a.slice(5,7),16),st=document.documentElement.style;
  st.setProperty("--ac",a);st.setProperty("--acx",(r*299+g*587+b*114)/1000>150?"#1a1400":"#fff");st.setProperty("--acs","rgba("+r+","+g+","+b+",.14)");$("tcol").setAttribute("content",document.documentElement.getAttribute("data-theme")=="light"?a:"#071a33");
  $("brand").textContent=SET.brand;
- $("tag").innerHTML=SET.tagline.split("\n").map(esc).join("<br>");
+ $("tag").innerHTML=SET.tagline.split("\n").map(esc).join("<br>")+(/VIP/i.test(SET.tagline)?"":' <span class="vipt">(качество VIP)</span>');
  document.title=SET.brand+" — клининг, "+SET.city;
  $("area").textContent=SET.area;$("hours").textContent=SET.hours;$("copy").textContent=SET.city;$("fb").textContent=SET.brand;$("auth").textContent=SET.brand;
  $("thm").textContent=document.documentElement.getAttribute("data-theme")=="light"?"🌙 Тёмная тема":"☀️ Светлая тема";$("fmine").classList.toggle("hid",!ld("mine",null));
@@ -601,10 +645,12 @@ function linfo(l){var it=itm(l.k);if(!it)return null;var ok=it.m2?area(l.sz)>0:i
 function lname(l,f){return f.pf?(l.txt||"Другое"):f.it.n+" · "+l.sz}
 function cartClean(){CART.lines=CART.lines.filter(function(l){return linfo(l)});CART.ex=CART.ex.filter(function(n){return EXT.some(function(e){return e[0]==n})})}
 function disc(){var g=SET.game;if(!g.on)return 0;var t=ld("gm",0);return(t&&Date.now()-t<864e5)?g.disc:0}
+function isNight(t){if(!t)return false;var h=parseInt(t,10);return h>=23||h<9}
 function totals(){var ln=0,ex=0;CART.lines.forEach(function(l){var f=linfo(l);if(f)ln+=f.t});
  CART.ex.forEach(function(n){EXT.forEach(function(e){if(e[0]==n)ex+=e[1]})});
  var d=disc(),sub=ln+ex,dv=Math.round(sub*d/100),after=sub-dv,top=(ln>0&&after<SET.min)?SET.min-after:0,out=CART.out?SET.out:0;
- return{lines:ln,ext:ex,d:d,dv:dv,trip:SET.trip,top:top,out:out,pf:CART.lines.some(function(l){var f=linfo(l);return f&&f.pf}),total:after+top+out+SET.trip}}
+ var nt=isNight(typeof selT=="string"?selT:"")?after+top:0;
+ return{lines:ln,ext:ex,d:d,dv:dv,trip:SET.trip,top:top,out:out,nt:nt,pf:CART.lines.some(function(l){var f=linfo(l);return f&&f.pf}),total:after+top+out+nt+SET.trip}}
 function cartCount(){return CART.lines.reduce(function(s,l){return s+l.qty},0)}
 function cartPill(bump){var n=cartCount(),c=$("cn");c.textContent=n;c.classList.toggle("hid",!n);if(bump){var p=$("cartp");p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump")}}
 
@@ -659,6 +705,7 @@ function cartRender(){
   +(t.d?'<div class="sum"><span>Скидка за игру −'+t.d+'%</span><span>−'+rub(t.dv)+'</span></div>':'')
   +(t.top?'<div class="sum"><span>Доплата до минимума</span><span>+'+rub(t.top)+'</span></div>':'')
   +(t.out?'<div class="sum"><span>За пределами города</span><span>+'+rub(t.out)+'</span></div>':'')
+  +(t.nt?'<div class="sum"><span>⚡ Ночное время ×2</span><span>+'+rub(t.nt)+'</span></div>':'')
   +'<div class="sum"><span>Выезд'+(SET.out?' по городу':'')+'</span><span>'+(t.trip?rub(t.trip):'Бесплатно')+'</span></div>'
   +(SET.out?'<label class="ck" style="margin-top:6px"><input type="checkbox" id="outc"'+(CART.out?' checked':'')+'>Выезд за пределы города (+'+rub(SET.out)+')</label>':'')
   +'<div class="sum big"><span>Предварительно</span><b>'+(t.total?rub(t.total):'По фото')+'</b></div>'
@@ -686,18 +733,20 @@ function slotDays(){var s=SET.slots,out=[],now=new Date(),min=now.getTime()+s.le
   if(s.off.indexOf(dt.getDay())>-1||s.closed.indexOf(key)>-1)continue;
   var sl=[];for(var h=s.from;h+s.len<=s.to;h+=s.len){
    if(new Date(dt.getFullYear(),dt.getMonth(),dt.getDate(),h).getTime()<min)continue;
-   var w=key+"T"+pad(h)+":00";sl.push({t:pad(h)+":00",e:pad(h+s.len)+":00",w:w,free:(BUSY[w]||0)<s.crews})}
+   var w=key+"T"+pad(h)+":00";sl.push({t:pad(h)+":00",e:pad((h+s.len)%24)+":00",w:w,free:(BUSY[w]||0)<s.crews})}
   if(sl.length)out.push({d:key,dt:dt,sl:sl,free:sl.filter(function(z){return z.free}).length})}
  return out}
 function slotsUi(){var D=slotDays(),cu=D.filter(function(x){return x.d==selD})[0];
  if(!cu||!cu.free){cu=D.filter(function(x){return x.free})[0]||null;selD=cu?cu.d:"";selT=""}
  if(selT&&!(cu&&cu.sl.some(function(z){return z.t==selT&&z.free})))selT="";
  $("days").innerHTML=D.map(function(x){return'<button class="chip dy'+(x.d==selD?' on':'')+(x.free?'':' off')+'" data-d="'+x.d+'">'+WD[x.dt.getDay()]+' '+x.dt.getDate()+' '+MN[x.dt.getMonth()]+'<small>'+(x.free?'свободно '+x.free:'занято')+'</small></button>'}).join("");
- $("slots").innerHTML=cu?cu.sl.map(function(z){return'<button class="chip'+(z.t==selT?' on':'')+(z.free?'':' off')+'" data-t="'+z.t+'"'+(z.free?'':' disabled')+'>'+z.t+'–'+z.e+'</button>'}).join(""):"";
+ $("slots").innerHTML=cu?cu.sl.map(function(z){return'<button class="chip'+(z.t==selT?' on':'')+(z.free?'':' off')+'" data-t="'+z.t+'"'+(z.free?'':' disabled')+'>'+(isNight(z.t)?'⚡ ':'')+z.t+'–'+z.e+'</button>'}).join(""):"";
  var m=$("wmsg");
  if(!D.length||!D.some(function(x){return x.free}))m.innerHTML="Свободных окошек сейчас нет."+(SET.phone?' Позвоните нам: <a href="tel:'+esc(SET.phone.replace(/[^+\d]/g,""))+'">'+esc(SET.phone)+'</a>':'');
  else if(!BUSYOK)m.textContent="Не удалось проверить занятость времени. Если время окажется занято, мы предложим другое.";
- else m.textContent=selT?"Мастер приедет в выбранное окно. Точное время уточним по телефону.":"Выберите день и время."}
+ else m.textContent=selT?"Мастер приедет в выбранное окно. Точное время уточним по телефону.":"Выберите день и время.";
+ m.innerHTML+='<br><b class="nite">⚡ С 23:00 до 09:00 — ночной тариф ×2</b>';
+ var tt=totals();if($("cosum"))$("cosum").textContent=tt.total?rub(tt.total)+(tt.nt?" (ночь ×2)":""):"По фото"}
 async function loadBusy(){try{BUSY=await api.getBusy()||{};BUSYOK=true}catch(e){BUSY={};BUSYOK=false}if(page=="checkout")slotsUi()}
 $("days").onclick=function(e){var b=e.target.closest("[data-d]");if(b&&!b.classList.contains("off")){selD=b.dataset.d;selT="";slotsUi()}};
 $("slots").onclick=function(e){var b=e.target.closest("[data-t]");if(b&&!b.disabled){selT=b.dataset.t;slotsUi()}};
@@ -805,11 +854,12 @@ function svcRender(){
   +(EXT.length?'<div class="c"><div class="sch"><div class="sci">➕</div><div class="sct"><b>Дополнительные услуги</b><small>Добавляются в корзине к любой уборке</small></div></div>'+EXT.map(function(e){return'<div class="vr"><span>'+esc(e[0])+'</span><b>'+rub(e[1])+'</b></div>'}).join("")+'</div>':'');
  $("terms").innerHTML='<div class="sum"><span>Минимальный заказ</span><b>'+(SET.min?rub(SET.min):'Нет')+'</b></div><div class="sum"><span>Выезд'+(SET.out?' по городу':' по Петербургу и области')+'</span><b>'+(SET.trip?rub(SET.trip):'Бесплатно')+'</b></div>'+(SET.out?'<div class="sum"><span>За пределами города</span><b>+'+rub(SET.out)+'</b></div>':'')+'<div class="sum"><span>Сильные загрязнения</span><b>+'+SET.dirty+'%</b></div><p class="note" style="margin:8px 0 0">'+esc(SET.area)+'. '+esc(SET.hours)+'</p>'}
 $("svc").onclick=function(e){var b=e.target.closest("[data-k2]");if(b){cur=b.dataset.k2;editIdx=null;go("home")}};
+$("vip").nextElementSibling.querySelector("[data-k2]").onclick=function(){cur="vip";editIdx=null;bsz="";try{bUi()}catch(e){}var h=document.querySelector(".hg");if(h)h.scrollIntoView({behavior:"smooth"})};
 function ctRender(){[].forEach.call(document.querySelectorAll(".bn2"),function(e){e.textContent=SET.brand});$("cta").textContent=SET.area;
  $("ctb").textContent=SET.phone?"Звоните или оставьте заявку":"Контакты появятся здесь";
  $("cth").textContent=SET.phone?SET.hours:"Это демоверсия. Компания добавит телефон и почту перед запуском. А расчёт и оформление заявки уже можно попробовать.";
  var c=$("ctcall");if(SET.phone){c.href="tel:"+SET.phone.replace(/[^+\d]/g,"");c.textContent="📞 "+SET.phone;c.classList.remove("hid")}else c.classList.add("hid")}
-$("thm").onclick=function(){var r=document.documentElement,l=r.getAttribute("data-theme")=="light";if(l)r.removeAttribute("data-theme");else r.setAttribute("data-theme","light");try{localStorage.setItem("theme",l?"dark":"light")}catch(e){}paint()};
+$("thm").onclick=function(){var r=document.documentElement,l=r.getAttribute("data-theme")=="light";if(l)r.removeAttribute("data-theme");else r.setAttribute("data-theme","light");try{localStorage.setItem("theme2",l?"dark":"light")}catch(e){}paint()};
 var DIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();DIP=e});
 $("inst").onclick=function(){
  if(window.matchMedia&&matchMedia("(display-mode:standalone)").matches||navigator.standalone){toast("Приложение уже установлено");return}
