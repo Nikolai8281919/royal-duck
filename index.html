@@ -41,6 +41,7 @@ p{color:var(--mut);margin:0 0 12px}
 .pl.plv i{font-size:26px}.pl.plv b{display:block;font-size:14px;color:#ffe9a8;letter-spacing:.02em}.pl.plv small{display:block;font-size:11px;font-weight:500;color:#c9b27a}
 .pl.plv.on{background:linear-gradient(135deg,#b8860b,#f5c542 55%,#fff1b8);color:#2b1d00;border-color:#f5c542;box-shadow:0 8px 22px rgba(245,200,66,.35)}
 .pl.plv.on b{color:#1f1500}.pl.plv.on small{color:#4a3600}
+.stage.seast{background:linear-gradient(#8fd0ff 0,#c9ebff 38%,#d6efff 60%,#d6efff 100%)}
 .stage.vipst{background:radial-gradient(90% 70% at 50% 35%,#3a2c0c 0,#14110a 60%,#0b0906 100%)}
 .stage.vipst .hint{color:#c9b27a}
 .exg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -605,7 +606,27 @@ function showShape(E,shape,opt){
  if(!E)return;opt=opt||{};
  while(E.G.children.length)E.G.remove(E.G.children[0]);
  E.m=mascot(shape,{color:opt.color||SET.char.color,kind:opt.kind||SET.char.kind});
- E.G.add(E.m.g);var k=E.m.sc;E.sh.scale.set(k*.95,k*.95,k*.95);if(E===E1){E.dirt=[];clearTimeout(E.dt);E.dt=setTimeout(function(){addDirt(E)},120)}}
+ E.G.add(E.m.g);var k=E.m.sc;E.sh.scale.set(k*.95,k*.95,k*.95);
+ var sea=shape=="duck"&&E===E1;if(sea&&!E.water)mkWater(E);if(E.water){E.water.visible=sea;E.wk=k;E.S.fog=sea?new THREE.Fog(0xd6efff,8.5,15):null}E.sh.visible=!sea;E.G.rotation.z=0;E.G.rotation.x=0;
+ var stE=document.querySelector(".stage");if(stE&&E===E1)stE.classList.toggle("seast",sea);if(E===E1){E.dirt=[];clearTimeout(E.dt);E.dt=setTimeout(function(){addDirt(E)},120)}}
+function mkWater(E){
+ var g=new THREE.Group(),geo=new THREE.PlaneGeometry(18,14,110,86);geo.rotateX(-Math.PI/2);
+ var n=geo.attributes.position.count;geo.setAttribute("color",new THREE.BufferAttribute(new Float32Array(n*3),3));
+ var mat=new THREE.MeshPhongMaterial({color:0xffffff,vertexColors:true,specular:0xffffff,shininess:140,transparent:true,opacity:.93});
+ var w=new THREE.Mesh(geo,mat);g.add(w);
+ var fm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.6,depthWrite:false});
+ var rings=[];for(var i=0;i<3;i++){var r=new THREE.Mesh(new THREE.RingGeometry(1,1.06,64),fm.clone());r.rotation.x=-Math.PI/2;g.add(r);rings.push(r)}
+ var sp=[];for(var q=0;q<14;q++){var m=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));m.userData={x:(Math.random()-.5)*7,z:(Math.random()-.2)*4,ph:Math.random()*6};g.add(m);sp.push(m)}
+ E.S.fog=new THREE.Fog(0xd6efff,8.5,15);
+ E.S.add(g);E.water=g;E.wgeo=geo;E.wbase=geo.attributes.position.array.slice(0);E.rings=rings;E.spk=sp;E.wk=1}
+var WV=[[.9,.0,.075,1.5],[.5,.85,.05,1.9],[-.7,.7,.04,2.4],[.2,-1,.03,3.1]];
+function waveH(x,z,s){var h=0;for(var i=0;i<WV.length;i++){var w=WV[i],ph=(x*w[0]+z*w[1])*w[3]+s*(1.2+i*.35),v=(Math.sin(ph)+1)/2;h+=w[2]*(Math.pow(v,1.6)*2-1)}return h}
+function waterTick(E,s){var a=E.wgeo.attributes.position,c=E.wgeo.attributes.color,b=E.wbase,A=a.array,Cc=c.array;
+ for(var i=0;i<a.count;i++){var x=b[i*3],z=b[i*3+2],h=waveH(x,z,s);A[i*3+1]=h;
+  var t=Math.max(0,Math.min(1,(h+.12)/.26)),f=Math.max(0,(h-.1)/.06);f=Math.min(1,f*f);
+  var r=.03+.25*t,gg=.36+.42*t,bb=.68+.27*t;Cc[i*3]=r+(1-r)*f;Cc[i*3+1]=gg+(1-gg)*f;Cc[i*3+2]=bb+(1-bb)*f}
+ a.needsUpdate=true;c.needsUpdate=true;E.wgeo.computeVertexNormals();
+ E.spk.forEach(function(m){var d=m.userData,o=Math.max(0,Math.sin(s*2.2+d.ph));m.material.opacity=Math.pow(o,8);m.position.set(d.x,waveH(d.x,d.z,s)+.04,d.z)})}
 function bindDrag(E,canRot,onTap){
  var cv=E.cv,sx=0;
  cv.addEventListener("pointerdown",function(e){if(!canRot())return;E.drag=true;E.lx=e.clientX;sx=e.clientX;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
@@ -618,6 +639,11 @@ function tick(t){
   if(!E||!E.m)return;if((E===E1&&page!="home")||(E===E2&&page!="game"))return;
   var s=t*.001;E.G.rotation.y=E.rot+(E.drag?0:Math.sin(s*.6)*.05);
   E.hop=Math.max(0,E.hop-.035);E.G.position.y=Math.sin(s*1.6)*.025+Math.sin(E.hop*Math.PI)*.55;
+  if(E.water&&E.water.visible){var k=E.wk||1,wy=.42*k,a=E.wgeo.attributes.position,b=E.wbase;
+   waterTick(E,s);
+   E.water.position.y=wy;var h=waveH(0,0,s);E.G.position.y=h+Math.sin(E.hop*Math.PI)*.55;
+   E.G.rotation.z=(waveH(.4,0,s)-waveH(-.4,0,s))*.9;E.G.rotation.x=(waveH(0,.4,s)-waveH(0,-.4,s))*.7;
+   E.rings.forEach(function(r,j){var p=((s*.45+j*.5)%1);r.scale.set(1.1*k+p*1.4*k,1.1*k+p*1.4*k,1);r.position.y=h+.02;r.material.opacity=.5*(1-p)})}
   E.m.update(t);try{E.R.render(E.S,E.C)}catch(e){}})}
 
 /* реплики мебели */
