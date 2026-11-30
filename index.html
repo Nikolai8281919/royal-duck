@@ -618,24 +618,17 @@ function buildRoom(E){
  for(var i=-8;i<=8;i+=1.6)B(.03,.01,13,0xc9a274,i,.005,-1); // доски
  B(19,8,.2,0xf4ede3,0,4,-7.5);B(.2,8,13,0xefe6da,-9.5,4,-1);B(.2,8,13,0xefe6da,9.5,4,-1); // стены
  B(19,.35,.08,0xffffff,0,.17,-7.38);B(.08,.35,13,0xffffff,-9.38,.17,-1);B(.08,.35,13,0xffffff,9.38,.17,-1); // плинтус
- B(2.6,1.8,.08,0x2b2b2b,1.2,4.6,-7.36);B(2.3,1.5,.1,0x9cc7e8,1.2,4.6,-7.32); // картина
+ B(2.6,1.8,.08,0x2b2b2b,1.4,4.6,-7.36);B(2.3,1.5,.1,0x9cc7e8,1.4,4.6,-7.32); // картина
  // тумбочка под корону
- var wood=0x8a5a34;B(1.4,1.1,1.1,wood,7.9,.55,-6.6);B(1.5,.08,1.2,0x6e4526,7.9,1.14,-6.6);B(1.1,.04,.02,0xd4a017,7.9,.75,-6.04);B(1.1,.04,.02,0xd4a017,7.9,.38,-6.04);
- // ванная зона для утки: отделена стенкой
- var tile=0xdff1fb;B(7.9,.06,5.4,0xcfe8f6,-5.55,.03,2.8);
- for(var tx=-9.2;tx<-1.8;tx+=.8)B(.02,.07,5.4,0xb9d9ec,tx,.035,2.8);
- B(7.9,3.2,.22,tile,-5.55,1.6,.1);B(7.9,.12,.3,0xffffff,-5.55,3.25,.1);
- for(var ty=.4;ty<3.2;ty+=.8)B(7.9,.02,.24,0xb9d9ec,-5.55,ty,.1);
- B(.22,3.2,2.4,tile,-1.6,1.6,1.3);B(.3,.12,2.5,0xffffff,-1.6,3.25,1.3);
- B(1.4,1.1,.06,0xbfe3f7,-6.6,2,.24);B(1.55,1.25,.04,0xffffff,-6.6,2,.22);
-  // ванночка для утки
- var tub=new THREE.Mesh(new THREE.CylinderGeometry(1.75,1.55,.9,40,1,true),new THREE.MeshPhongMaterial({color:0xffffff,shininess:90,side:THREE.DoubleSide}));tub.position.set(-4.2,.45,2.2);g.add(tub);
- var rim=new THREE.Mesh(new THREE.TorusGeometry(1.75,.09,10,40),new THREE.MeshPhongMaterial({color:0xffffff,shininess:90}));rim.rotation.x=Math.PI/2;rim.position.set(-4.2,.9,2.2);g.add(rim);
- var wat=new THREE.Mesh(new THREE.CircleGeometry(1.68,40),new THREE.MeshPhongMaterial({color:0x3fa9e6,specular:0xffffff,shininess:120,transparent:true,opacity:.85}));wat.rotation.x=-Math.PI/2;wat.position.set(-4.2,.66,2.2);g.add(wat);
- var foam=[];for(var q=0;q<7;q++){var f=new THREE.Mesh(new THREE.SphereGeometry(.16+Math.random()*.1,10,8),lam(0xffffff));var a=q/7*6.28;f.position.set(-4.2+Math.cos(a)*1.35,.7,2.2+Math.sin(a)*1.35);g.add(f);foam.push(f)}
+ var wood=0x8a5a34;B(1.4,1.1,1.1,wood,4.5,.55,-6.6);B(1.5,.08,1.2,0x6e4526,4.5,1.14,-6.6);B(1.1,.04,.02,0xd4a017,4.5,.75,-6.04);B(1.1,.04,.02,0xd4a017,4.5,.38,-6.04);
+ // ванночка для утки
+ var tub=new THREE.Mesh(new THREE.CylinderGeometry(1.75,1.55,.9,40,1,true),new THREE.MeshPhongMaterial({color:0xffffff,shininess:90,side:THREE.DoubleSide}));tub.position.set(7.0,.45,-5.3);g.add(tub);
+ var rim=new THREE.Mesh(new THREE.TorusGeometry(1.75,.09,10,40),new THREE.MeshPhongMaterial({color:0xffffff,shininess:90}));rim.rotation.x=Math.PI/2;rim.position.set(7.0,.9,-5.3);g.add(rim);
+ var wat=new THREE.Mesh(new THREE.CircleGeometry(1.68,40),new THREE.MeshPhongMaterial({color:0x3fa9e6,specular:0xffffff,shininess:120,transparent:true,opacity:.85}));wat.rotation.x=-Math.PI/2;wat.position.set(7.0,.66,-5.3);g.add(wat);
+ var foam=[];for(var q=0;q<7;q++){var f=new THREE.Mesh(new THREE.SphereGeometry(.16+Math.random()*.1,10,8),lam(0xffffff));var a=q/7*6.28;f.position.set(7.0+Math.cos(a)*1.35,.7,-5.3+Math.sin(a)*1.35);g.add(f);foam.push(f)}
 
  // лампочка на шнурке: потянуть — день/ночь
- var LG=new THREE.Group();LG.position.set(1.2,0,-1.8);g.add(LG);
+ var LG=new THREE.Group();LG.position.set(-2.2,0,-2.6);g.add(LG);
  var cordM=lam(0x333333),cord=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,2.4,6),cordM);cord.position.y=6.8;LG.add(cord);
  var sock=new THREE.Mesh(new THREE.CylinderGeometry(.14,.18,.32,16),lam(0x2b2b2b));sock.position.y=5.5;LG.add(sock);
  var bm=new THREE.MeshPhongMaterial({color:0xfff6d6,emissive:0xffd36b,shininess:120,transparent:true,opacity:.95});
@@ -651,8 +644,8 @@ function buildRoom(E){
  E.cv.addEventListener("pointerdown",function(e){var r=E.cv.getBoundingClientRect();vv.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);rc.setFromCamera(vv,E.C);
   if(rc.intersectObjects([hit,bulb,knob],false).length){E.drag=false;lampToggle(E)}});
  // свет: тёплая лампа над короной
- var gl=new THREE.PointLight(0xffd27a,0,6);gl.position.set(7.9,3.2,-5.2);g.add(gl);
- var SP={vip:[7.9,1.18,-6.6,.46],window:[-4.2,1.6,-7.2,.95],sofa:[3.4,0,-6.3,1],chair:[-.6,0,-5,.58],bucket:[6.2,0,.6,.42],duck:[-4.2,.25,2.2,.8],mat:[3,0,-2.6,1.25],stool:[0,0,1.5,1.3],rug:[0,0,0,1],other:[0,0,1.5,1.2]};
+ var gl=new THREE.PointLight(0xffd27a,0,6);gl.position.set(4.5,3.2,-5.2);g.add(gl);
+ var SP={vip:[4.5,1.18,-6.6,.46],window:[-6.8,1.6,-7.2,.95],sofa:[1.4,0,-6.3,1],chair:[-3.4,0,-5,.58],bucket:[6.4,0,1.2,.42],duck:[7.0,.25,-5.3,.8],mat:[1.2,0,-2.4,1.25],stool:[0,0,1.5,1.3],rug:[0,0,0,1],other:[0,0,1.5,1.2]};
  var shapes=[];ITEMS.forEach(function(it){if(shapes.indexOf(it.shape)<0)shapes.push(it.shape)});
  var spots={};
  shapes.forEach(function(sh,i){var p=SP[sh]||[(i-3)*2.4,0,3,1];
