@@ -42,6 +42,8 @@ p{color:var(--mut);margin:0 0 12px}
 .pl.plv.on{background:linear-gradient(135deg,#b8860b,#f5c542 55%,#fff1b8);color:#2b1d00;border-color:#f5c542;box-shadow:0 8px 22px rgba(245,200,66,.35)}
 .pl.plv.on b{color:#1f1500}.pl.plv.on small{color:#4a3600}
 .stage.roomst{background:linear-gradient(#f4ede3,#e9dccb)}
+.stage.roomst.nightst{background:linear-gradient(#141a2e,#0b0f1c)}
+.stage.nightst .hint{color:#9fb0d0}
 .tool.hidden{display:none}
 .stage.seast{background:linear-gradient(#8fd0ff 0,#c9ebff 38%,#d6efff 60%,#d6efff 100%)}
 .stage.vipst{background:radial-gradient(90% 70% at 50% 35%,#3a2c0c 0,#14110a 60%,#0b0906 100%)}
@@ -173,7 +175,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
 <section id="p-home">
  <div class="hg"><div class="hl">
  <h1 id="tag"></h1><p class="sub">Выберите вид уборки и площадь — стоимость посчитается сразу.</p>
- <div class="c stage"><div id="stg"><canvas id="cv"></canvas></div><div class="bub" id="bub"></div><button class="rb" id="rst" aria-label="Повернуть заново">⟳</button><p class="hint">Выберите услугу — покажем её в комнате ✨ Потрите пятна пальцем</p>
+ <div class="c stage"><div id="stg"><canvas id="cv"></canvas></div><div class="bub" id="bub"></div><button class="rb" id="rst" aria-label="Повернуть заново">⟳</button><p class="hint">Потрите пятна пальцем ✨ Потяните шнурок лампы — день/ночь</p>
   <div class="dock" id="items"></div></div></div>
  <div class="hr"><div class="c"><h3 id="itn" style="font-size:19px"></h3><p id="isel" style="font-size:13px;margin:-4px 0 10px"></p><div class="seg" id="sizes"></div>
   <div id="m2box" class="hid"><label class="lab" for="m2in">Площадь квартиры, м²</label><input id="m2in" type="number" inputmode="numeric" min="10" max="1000" placeholder="Например, 54"></div>
@@ -578,6 +580,7 @@ function mascot(shape,o){
  var root=new THREE.Group();root.add(G);var sc=SCALE[shape]||1;root.scale.set(sc,sc,sc);
  var dt={on:meshes,dir:"front",n:4,tool:"sponge"};
  if(shape=="window")dt={on:glm,dir:"front",n:4,tool:"sponge"};
+ else if(shape=="rug")dt={on:meshes,dir:"top",n:3,tool:"vac"};
  else if(shape=="mat")dt={on:meshes.filter(function(x){return x.material===soft}),dir:"top",n:2,tool:"vac"};
  else if(shape=="chair"||shape=="sofa"||shape=="stool")dt.tool="vac";
  var m={g:root,body:G,meshes:meshes,eyes:eyes,hands:hands,sc:sc,dt:dt,
@@ -615,12 +618,9 @@ function buildRoom(E){
  for(var i=-8;i<=8;i+=1.6)B(.03,.01,13,0xc9a274,i,.005,-1); // доски
  B(19,8,.2,0xf4ede3,0,4,-7.5);B(.2,8,13,0xefe6da,-9.5,4,-1);B(.2,8,13,0xefe6da,9.5,4,-1); // стены
  B(19,.35,.08,0xffffff,0,.17,-7.38);B(.08,.35,13,0xffffff,-9.38,.17,-1);B(.08,.35,13,0xffffff,9.38,.17,-1); // плинтус
- B(6,.06,4.4,0xc7d6e8,-1,.03,-2.2);B(5.4,.07,3.8,0xe3ecf5,-1,.035,-2.2); // ковёр
  B(2.6,1.8,.08,0x2b2b2b,1.2,4.6,-7.36);B(2.3,1.5,.1,0x9cc7e8,1.2,4.6,-7.32); // картина
  // тумбочка под корону
- var wood=0x8a5a34;B(2.2,1.5,1.6,wood,7.6,.75,-6.3);B(2.3,.1,1.7,0x6e4526,7.6,1.55,-6.3);B(1.8,.04,.02,0xd4a017,7.6,.9,-5.49);B(1.8,.04,.02,0xd4a017,7.6,.45,-5.49);
- // кровать под матрас
- B(3.2,.5,4.6,0x7a5236,-7.2,.25,-2.6);B(3.2,1.6,.25,0x6a4630,-7.2,.8,-4.9);
+ var wood=0x8a5a34;B(1.4,1.1,1.1,wood,7.9,.55,-6.6);B(1.5,.08,1.2,0x6e4526,7.9,1.14,-6.6);B(1.1,.04,.02,0xd4a017,7.9,.75,-6.04);B(1.1,.04,.02,0xd4a017,7.9,.38,-6.04);
  // ванная зона для утки: отделена стенкой
  var tile=0xdff1fb;B(7.9,.06,5.4,0xcfe8f6,-5.55,.03,2.8);
  for(var tx=-9.2;tx<-1.8;tx+=.8)B(.02,.07,5.4,0xb9d9ec,tx,.035,2.8);
@@ -633,13 +633,30 @@ function buildRoom(E){
  var rim=new THREE.Mesh(new THREE.TorusGeometry(1.75,.09,10,40),new THREE.MeshPhongMaterial({color:0xffffff,shininess:90}));rim.rotation.x=Math.PI/2;rim.position.set(-4.2,.9,2.2);g.add(rim);
  var wat=new THREE.Mesh(new THREE.CircleGeometry(1.68,40),new THREE.MeshPhongMaterial({color:0x3fa9e6,specular:0xffffff,shininess:120,transparent:true,opacity:.85}));wat.rotation.x=-Math.PI/2;wat.position.set(-4.2,.66,2.2);g.add(wat);
  var foam=[];for(var q=0;q<7;q++){var f=new THREE.Mesh(new THREE.SphereGeometry(.16+Math.random()*.1,10,8),lam(0xffffff));var a=q/7*6.28;f.position.set(-4.2+Math.cos(a)*1.35,.7,2.2+Math.sin(a)*1.35);g.add(f);foam.push(f)}
+
+ // лампочка на шнурке: потянуть — день/ночь
+ var LG=new THREE.Group();LG.position.set(1.2,0,-1.8);g.add(LG);
+ var cordM=lam(0x333333),cord=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,2.4,6),cordM);cord.position.y=6.8;LG.add(cord);
+ var sock=new THREE.Mesh(new THREE.CylinderGeometry(.14,.18,.32,16),lam(0x2b2b2b));sock.position.y=5.5;LG.add(sock);
+ var bm=new THREE.MeshPhongMaterial({color:0xfff6d6,emissive:0xffd36b,shininess:120,transparent:true,opacity:.95});
+ var bulb=new THREE.Mesh(new THREE.SphereGeometry(.3,24,18),bm);bulb.position.y=5.12;bulb.scale.y=1.15;LG.add(bulb);
+ var chain=new THREE.Group();chain.position.set(.22,5.45,0);LG.add(chain);
+ var ch=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.1,5),lam(0xd4a017));ch.position.y=-.55;chain.add(ch);
+ var knob=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),lam(0xd4a017));knob.position.y=-1.12;chain.add(knob);
+ var hit=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,2.2,8),new THREE.MeshBasicMaterial({visible:false}));hit.position.y=5;LG.add(hit);
+ var bl=new THREE.PointLight(0xffd9a0,.5,14);bl.position.y=4.9;LG.add(bl);
+ var HL=null,DL=null;E.S.children.forEach(function(o){if(o.isHemisphereLight)HL=o;if(o.isDirectionalLight)DL=o});
+ E.lamp={g:LG,bm:bm,bl:bl,chain:chain,hit:hit,HL:HL,DL:DL,night:false,pull:0};
+ var rc=new THREE.Raycaster(),vv=new THREE.Vector2();
+ E.cv.addEventListener("pointerdown",function(e){var r=E.cv.getBoundingClientRect();vv.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);rc.setFromCamera(vv,E.C);
+  if(rc.intersectObjects([hit,bulb,knob],false).length){E.drag=false;lampToggle(E)}});
  // свет: тёплая лампа над короной
- var gl=new THREE.PointLight(0xffd27a,0,7);gl.position.set(7.6,4,-4.6);g.add(gl);
- var SP={vip:[7.6,1.6,-6.3,.62],window:[-3.6,1.1,-7.2,1.05],sofa:[3.2,0,-6,1],chair:[-1,0,-2.2,1.0],bucket:[4.4,0,1.8,1.05],duck:[-4.2,.25,2.2,.8],mat:[-7.2,.45,-2.4,1.05],stool:[0,0,1.5,1.3],rug:[0,0,0,1],other:[0,0,1.5,1.2]};
+ var gl=new THREE.PointLight(0xffd27a,0,6);gl.position.set(7.9,3.2,-5.2);g.add(gl);
+ var SP={vip:[7.9,1.18,-6.6,.46],window:[-4.2,1.6,-7.2,.95],sofa:[3.4,0,-6.3,1],chair:[-.6,0,-5,.58],bucket:[6.2,0,.6,.42],duck:[-4.2,.25,2.2,.8],mat:[3,0,-2.6,1.25],stool:[0,0,1.5,1.3],rug:[0,0,0,1],other:[0,0,1.5,1.2]};
  var shapes=[];ITEMS.forEach(function(it){if(shapes.indexOf(it.shape)<0)shapes.push(it.shape)});
  var spots={};
  shapes.forEach(function(sh,i){var p=SP[sh]||[(i-3)*2.4,0,3,1];
-  var m=mascot(sh,{color:SET.char.color,kind:SET.char.kind});m.g.scale.multiplyScalar(p[3]/(m.sc||1)*(m.sc||1));m.g.position.set(p[0],p[1],p[2]);g.add(m.g);
+  var m=mascot(sh=="mat"?"rug":sh,{color:SET.char.color,kind:SET.char.kind});m.g.scale.multiplyScalar(p[3]/(m.sc||1)*(m.sc||1));m.g.position.set(p[0],p[1],p[2]);g.add(m.g);
   spots[sh]={m:m,y:p[1]}});
  E.S.updateMatrixWorld(true);
  Object.keys(spots).forEach(function(k){var b=new THREE.Box3().setFromObject(spots[k].m.g),c=V3(),z=V3();b.getCenter(c);b.getSize(z);spots[k].c=c;spots[k].r=Math.max(z.x,z.y,z.z)});
@@ -654,9 +671,18 @@ function roomFocus(E,shape){
  E.focus=shape;E.m=sp.m;var d=sp.r*1.55+2.2;
  E.toT=sp.c.clone();E.toT.y=Math.max(sp.c.y,.6);
  E.rot=.5;E.toP=V3(sp.c.x*.85,sp.c.y+sp.r*.55+1.3,sp.c.z+d);
- if(shape=="mat")E.toP=V3(sp.c.x+3.4,sp.c.y+3.6,sp.c.z+5.2);
+ if(shape=="mat")E.toP=V3(sp.c.x+.8,sp.c.y+5.2,sp.c.z+6);
  E.dt=setTimeout(function(){if(E.m===sp.m)addDirt(E)},950)}
 function toolShowOff(){if(TOOL.el)TOOL.el.className="tool idle hidden";if(TOOL.hose)TOOL.hose.style.display="none"}
+
+function lampToggle(E){var L=E.lamp;if(!L)return;L.night=!L.night;L.pull=1;
+ var st=document.querySelector(".stage");if(st)st.classList.toggle("nightst",L.night);
+ try{say(L.night?"Спокойной ночи 🌙 Потяните ещё раз — включу свет":"Свет включён ☀️ Чистота видна сразу!")}catch(e){}}
+function lampTick(E){var L=E.lamp;if(!L)return;var n=L.night;
+ L.pull=Math.max(0,L.pull-.05);L.chain.position.y=5.45-Math.sin(L.pull*Math.PI)*.35;
+ function to(o,k,v){if(o)o[k]+=(v-o[k])*.08}
+ to(L.HL,"intensity",n?.22:.95);to(L.DL,"intensity",n?.08:.75);to(L.bl,"intensity",n?0:.5);
+ L.bm.emissive.setHex(n?0x2a2a2a:0xffd36b)}
 function roomTick(E,t){var s=t*.001,R=E.room,k=.075;
  var yaw=Math.max(-.6,Math.min(.6,(E.rot-.5)*.5));
  E.camP.lerp(E.toP,k);E.camT.lerp(E.toT,k);
@@ -668,7 +694,7 @@ function roomTick(E,t){var s=t*.001,R=E.room,k=.075;
   if(E.focus==kk)y+=Math.sin(E.hop*Math.PI)*.35;m.g.position.y=y});
  E.hop=Math.max(0,E.hop-.035);
  R.wat.position.y=.66+Math.sin(s*1.8)*.02;R.foam.forEach(function(f,i){f.position.y=.72+Math.sin(s*2+i)*.03});
- R.light.intensity+=((E.focus=="vip"?1.6:0)-R.light.intensity)*.06;
+ R.light.intensity+=((E.focus=="vip"?1.6:0)-R.light.intensity)*.06;lampTick(E);
  try{E.R.render(E.S,E.C)}catch(e){}}
 function showShape(E,shape,opt){
  if(ROOM_ON&&E===E1){if(!E.room){buildRoom(E);setTimeout(function(){roomFocus(E,shape)},700)}else roomFocus(E,shape);return}
