@@ -42,6 +42,7 @@ p{color:var(--mut);margin:0 0 12px}
 .pl.plv.on{background:linear-gradient(135deg,#b8860b,#f5c542 55%,#fff1b8);color:#2b1d00;border-color:#f5c542;box-shadow:0 8px 22px rgba(245,200,66,.35)}
 .pl.plv.on b{color:#1f1500}.pl.plv.on small{color:#4a3600}
 .musb{position:absolute;left:12px;top:12px;z-index:6;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:19px;cursor:pointer;opacity:.75}.musb.on{opacity:1;background:#fcd34d;animation:mpulse 1.6s ease-in-out infinite}@keyframes mpulse{50%{transform:scale(1.08)}}
+.xmo{position:fixed;inset:0;background:rgba(10,12,25,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}.xmo.on{display:flex}.xmc{background:var(--card,#fff);color:var(--tx,#111);border-radius:22px;padding:22px;max-width:380px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}.xmc h3{margin:0 0 10px}.xmp{font-style:italic;line-height:1.55}.xmh{font-size:13px;opacity:.75}.xmc .btn{width:100%;margin-top:10px}
 .stage.roomst{background:linear-gradient(#f4ede3,#e9dccb)}
 .stage.roomst.nightst{background:linear-gradient(#141a2e,#0b0f1c)}
 .stage.nightst .hint{color:#9fb0d0}
@@ -176,7 +177,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
 <section id="p-home">
  <div class="hg"><div class="hl">
  <h1 id="tag"></h1><p class="sub">Выберите вид уборки и площадь — стоимость посчитается сразу.</p>
- <div class="c stage"><div id="stg"><canvas id="cv"></canvas></div><div class="bub" id="bub"></div><button class="rb" id="rst" aria-label="Повернуть заново">⟳</button><p class="hint">Потрите пятна ✨ Шнурок лампы — день/ночь 🎵 Музыка — кнопка слева</p>
+ <div class="c stage"><div id="stg"><canvas id="cv"></canvas></div><div class="bub" id="bub"></div><button class="rb" id="rst" aria-label="Повернуть заново">⟳</button><p class="hint">Потрите пятна ✨ Шнурок лампы — день/ночь 🎅 Нажмите на Деда Мороза</p>
   <div class="dock" id="items"></div></div></div>
  <div class="hr"><div class="c"><h3 id="itn" style="font-size:19px"></h3><p id="isel" style="font-size:13px;margin:-4px 0 10px"></p><div class="seg" id="sizes"></div>
   <div id="m2box" class="hid"><label class="lab" for="m2in">Площадь квартиры, м²</label><input id="m2in" type="number" inputmode="numeric" min="10" max="1000" placeholder="Например, 54"></div>
@@ -275,7 +276,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
   <p class="note" id="demoNote" style="margin-top:10px"></p></div>
  <div id="dash" class="hid"><div class="oh"><h1 style="margin:6px 0">Кабинет</h1><button class="chip sm" id="out">Выйти</button></div>
   <div class="tabs" id="tabs"><button class="chip on" data-tab="ord">Заявки</button><button class="chip" data-tab="tar">Тарифы</button><button class="chip" data-tab="com">Компания</button><button class="chip" data-tab="gm">Игра</button><button class="chip" data-tab="chr">Персонажи</button></div>
-  <div id="tab-ord"><div class="stats"><div class="c"><b id="s0">0</b>новых заявок</div><div class="c"><b id="s1">0</b>заказов сегодня</div><div class="c"><b id="s2">0</b>выручка сегодня, ₽</div><div class="c"><b id="s3">0</b>выручка за 7 дней, ₽</div></div>
+  <div id="tab-ord"><div class="c" style="margin-bottom:10px"><b>🎁 Новогодний розыгрыш</b><p class="mut" style="margin:4px 0 8px;font-size:13px">День подарка: 18 декабря. Участники — заказы от 10 000 ₽ с отметкой «Розыгрыш».</p><button class="btn s" type="button" onclick="xmasDraw()">Выбрать победителя</button><p id="xmres" style="margin:8px 0 0"></p></div><div class="stats"><div class="c"><b id="s0">0</b>новых заявок</div><div class="c"><b id="s1">0</b>заказов сегодня</div><div class="c"><b id="s2">0</b>выручка сегодня, ₽</div><div class="c"><b id="s3">0</b>выручка за 7 дней, ₽</div></div>
    <div id="olist"><div class="row" id="flt"></div>
     <div class="row"><button class="chip sm" id="rf">⟳ Обновить</button><span class="note" id="upd" style="align-self:center;margin:0"></span></div>
     <div class="c" id="list"></div></div>
@@ -664,7 +665,7 @@ var stE0=null;function buildRoom(E){
   var seatY=sb.min.y+(sb.max.y-sb.min.y)*.62;vg.position.x+=(sc.x+ss.x*.27)-vc.x;vg.position.z+=(sc.z+ss.z*.12)-vc.z;vg.position.y+=seatY-vb.min.y;spots.vip.y=vg.position.y;
   gl.position.set(vg.position.x,seatY+2,vg.position.z+1.2);E.S.updateMatrixWorld(true)}
  Object.keys(spots).forEach(function(k){var b=new THREE.Box3().setFromObject(spots[k].m.g),c=V3(),z=V3();b.getCenter(c);b.getSize(z);spots[k].c=c;spots[k].r=Math.max(z.x,z.y,z.z)});
- E.room={g:g,spots:spots,light:gl,foam:foam,wat:wat};buildDeco(E,g);
+ E.room={g:g,spots:spots,light:gl,foam:foam,wat:wat};buildDeco(E,g);buildSanta(E,g);
  if(stE0=document.querySelector(".stage")){if(!document.getElementById("musb")){var mb=document.createElement("button");mb.id="musb";mb.className="musb";mb.type="button";mb.setAttribute("aria-label","Музыка");mb.textContent="🎵";mb.onclick=function(ev){ev.stopPropagation();musToggle()};stE0.appendChild(mb)}}
  E.camP=V3(0,11,18);E.camT=V3(0,1,-1.5);E.rot=.5;E.toP=E.camP.clone();E.toT=E.camT.clone();E.focus=null;
  E.sh.visible=false;if(E.water)E.water.visible=false;E.S.fog=null;E.S.background=null;
@@ -758,6 +759,62 @@ function roomFocus(E,shape){
  E.dt=setTimeout(function(){if(E.m===sp.m)addDirt(E)},950)}
 function toolShowOff(){if(TOOL.el)TOOL.el.className="tool idle hidden";if(TOOL.hose)TOOL.hose.style.display="none"}
 
+
+// ===== Дед Мороз, следы, подарок-розыгрыш, сказка =====
+var XMAS={day:"2026-12-18",mark:"🎁 Розыгрыш",min:10000};
+function mskDay(){try{return new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Moscow"})}catch(e){return new Date().toISOString().slice(0,10)}}
+function buildSanta(E,g){
+ var S=new THREE.Group();S.position.set(-8.1,0,1.0);S.rotation.y=1.2;g.add(S);
+ var red=new THREE.MeshPhongMaterial({color:0xc8102e,shininess:40}),wh=lam(0xffffff),skin=lam(0xf2c7a5),blk=new THREE.MeshPhongMaterial({color:0x151515,shininess:80});
+ function M(geo,mat,x,y,z){var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);S.add(m);return m}
+ [-.18,.18].forEach(function(x){M(new THREE.BoxGeometry(.22,.22,.36),blk,x,.11,.05);M(new THREE.CylinderGeometry(.12,.12,.5,12),red,x,.45,0)});
+ var bd=M(new THREE.SphereGeometry(.52,24,18),red,0,1.05,0);bd.scale.set(1,1.15,.9);
+ M(new THREE.CylinderGeometry(.5,.53,.12,24),blk,0,.95,0);M(new THREE.BoxGeometry(.16,.14,.08),lam(0xd4a017),0,.95,.47);
+ M(new THREE.TorusGeometry(.5,.07,8,24),wh,0,.55,0).rotation.x=Math.PI/2;
+ [-1,1].forEach(function(sd){var a=M(new THREE.CylinderGeometry(.1,.12,.6,10),red,sd*.55,1.15,.05);a.rotation.z=sd*.5;M(new THREE.SphereGeometry(.11,10,8),wh,sd*.7,.9,.08)});
+ M(new THREE.SphereGeometry(.3,20,16),skin,0,1.78,0);
+ var br=M(new THREE.SphereGeometry(.3,18,14),wh,0,1.62,.12);br.scale.set(1,1.2,.7);
+ M(new THREE.SphereGeometry(.07,10,8),new THREE.MeshPhongMaterial({color:0xe88080}),0,1.8,.29);
+ [-.1,.1].forEach(function(x){M(new THREE.SphereGeometry(.035,8,6),blk,x,1.9,.26)});
+ M(new THREE.TorusGeometry(.28,.07,8,24),wh,0,2.0,0).rotation.x=Math.PI/2;
+ var ht=M(new THREE.ConeGeometry(.28,.6,20),red,0,2.28,-.05);ht.rotation.x=-.35;M(new THREE.SphereGeometry(.09,10,8),wh,0,2.5,-.2);
+ var sk=M(new THREE.SphereGeometry(.42,16,12),lam(0x7a5230),-.1,.55,-.6);sk.scale.y=1.2;
+ var hit=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,2.7,8),new THREE.MeshBasicMaterial({visible:false}));hit.position.y=1.3;S.add(hit);
+ // следы от двери к Деду Морозу
+ var fm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9});
+ var pts=[[-1.2,3.0],[-2.4,3.1],[-3.6,2.9],[-4.8,2.5],[-5.9,2.0],[-6.9,1.5]];
+ for(var i=0;i<pts.length-1;i++){for(var k=0;k<3;k++){var t=k/3,x=pts[i][0]+(pts[i+1][0]-pts[i][0])*t,z=pts[i][1]+(pts[i+1][1]-pts[i][1])*t,ang=Math.atan2(pts[i+1][1]-pts[i][1],pts[i+1][0]-pts[i][0]),sd=((i*3+k)%2?1:-1)*.16;
+  var f=new THREE.Mesh(new THREE.CircleGeometry(.13,12),fm);f.rotation.x=-Math.PI/2;f.scale.set(1.6,.85,1);f.rotation.z=-ang;f.position.set(x-Math.sin(ang)*sd,.012,z+Math.cos(ang)*sd);g.add(f);
+  var h2=new THREE.Mesh(new THREE.CircleGeometry(.08,10),fm);h2.rotation.x=-Math.PI/2;h2.position.set(f.position.x-Math.cos(ang)*.28,.012,f.position.z-Math.sin(ang)*.28);g.add(h2)}}
+ // волшебный подарок
+ var G=new THREE.Group();G.position.set(-5.6,0,.55);g.add(G);
+ var gm=new THREE.MeshPhongMaterial({color:0xd4a017,emissive:0x5a3c00,shininess:160,specular:0xfff1b0});
+ var bx=new THREE.Mesh(new THREE.BoxGeometry(.6,.5,.6),gm);bx.position.y=.25;G.add(bx);
+ var rb=new THREE.MeshPhongMaterial({color:0xc8102e,shininess:80});[[.62,.52,.1],[.1,.52,.62]].forEach(function(q){var r=new THREE.Mesh(new THREE.BoxGeometry(q[0],q[1],q[2]),rb);r.position.y=.25;G.add(r)});
+ [-1,1].forEach(function(sd){var bw=new THREE.Mesh(new THREE.TorusGeometry(.12,.04,8,16),rb);bw.position.set(sd*.1,.55,0);bw.rotation.y=sd*.6;G.add(bw)});
+ var glow=new THREE.PointLight(0xffd36b,.6,3);glow.position.y=.8;G.add(glow);
+ var ghit=new THREE.Mesh(new THREE.BoxGeometry(.9,1,.9),new THREE.MeshBasicMaterial({visible:false}));ghit.position.y=.4;G.add(ghit);
+ E.xm={S:S,G:G,glow:glow,hit:hit,ghit:ghit,ho:0};
+ var rc=new THREE.Raycaster(),vv=new THREE.Vector2();
+ E.cv.addEventListener("pointerdown",function(e){var r=E.cv.getBoundingClientRect();vv.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);rc.setFromCamera(vv,E.C);
+  if(rc.intersectObject(hit,false).length){E.drag=false;santaHo(E,true);xmShow("poem")}
+  else if(rc.intersectObject(ghit,false).length){E.drag=false;xmShow(mskDay()==XMAS.day?"win":"sleep")}})}
+function santaHo(E,voice){if(!E.xm)return;E.xm.ho=1;try{say("Хо-хо-хо! 🎅")}catch(e){}
+ if(voice&&window.speechSynthesis){try{var u=new SpeechSynthesisUtterance("Хо-хо-хо!");u.lang="ru-RU";u.pitch=.1;u.rate=.75;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}}
+function santaTick(E,s){var X=E.xm;if(!X)return;X.ho=Math.max(0,X.ho-.02);X.S.position.y=Math.abs(Math.sin(X.ho*Math.PI*4))*.12;X.S.rotation.z=Math.sin(X.ho*Math.PI*6)*.05;
+ X.G.position.y=Math.abs(Math.sin(s*2))*.05;X.glow.intensity=.4+.4*(.5+.5*Math.sin(s*3));
+ if(!X.next)X.next=s+25;if(s>X.next){X.next=s+40;santaHo(E,MUS.on)}}
+function xmShow(k){var o=document.getElementById("xmo");if(!o){o=document.createElement("div");o.id="xmo";o.className="xmo";o.onclick=function(e){if(e.target===o||e.target.dataset.x)o.classList.remove("on")};document.body.appendChild(o)}
+ var h;
+ if(k=="poem")h='<h3>🎅 Сказка Деда Мороза</h3><p class="xmp">В ночь, когда метель кружится,<br>Дед Мороз к нам в дом стучится.<br>Белый след от сапогов<br>К ёлке тянется без слов.<br><br>Королевская Утка знает:<br>Чудо в декабре бывает —<br>Под ёлкой подарок спит,<br>Тихо золотом блестит.<br><br>Только в день, что выбрал Дед,<br>Он откроет свой секрет.<br>Заглянуть не позабудь —<br>Может, завтра? В добрый путь! 🎄</p><p class="xmh">Подсказка: ищите золотую коробку у ёлки ✨</p>';
+ else if(k=="win")h='<h3>🎁 Вы нашли волшебный подарок!</h3><p>Сегодня тот самый день. Оформите заказ <b>от 10 000 ₽</b> сегодня — и вы участвуете в розыгрыше <b>бесплатной уборки квартиры</b>.</p><p class="xmh">Победителя выберем случайно среди участников и сообщим в течение 3 дней. Приз один — одна бесплатная уборка.</p><button class="btn" data-xj="1">Участвовать</button>';
+ else h='<h3>🎁 Подарок ещё спит…</h3><p>Он откроется только в один волшебный день декабря. Заглядывайте к ёлке почаще — вдруг это будет завтра? 🎄</p>';
+ o.innerHTML='<div class="xmc">'+h+'<button class="btn s" data-x="1" style="margin-top:8px">Закрыть</button></div>';o.classList.add("on");
+ var j=o.querySelector("[data-xj]");if(j)j.onclick=function(){sv("xmas",XMAS.day);o.classList.remove("on");toast("Вы участвуете! Оформите заказ от 10 000 ₽ сегодня 🎁")}}
+function xmasDraw(){var L=(OL||[]).filter(function(o){return String(o.comment||"").indexOf(XMAS.mark)>-1&&(+o.price||0)>=XMAS.min});
+ var b=document.getElementById("xmres");if(!b)return;
+ if(!L.length){b.textContent="Пока нет участников: заказов от 10 000 ₽ с отметкой «Розыгрыш».";return}
+ var w=L[Math.floor(Math.random()*L.length)];b.innerHTML="🎉 Победитель (из "+L.length+"): <b>№"+esc(String(w.num||w.id))+"</b> — "+esc(w.name||"")+", "+esc(w.phone||"")}
 function lampToggle(E){var L=E.lamp;if(!L)return;L.night=!L.night;L.pull=1;
  var st=document.querySelector(".stage");if(st)st.classList.toggle("nightst",L.night);
  try{say(L.night?"Спокойной ночи 🌙 Потяните ещё раз — включу свет":"Свет включён ☀️ Чистота видна сразу!")}catch(e){}}
@@ -776,7 +833,7 @@ function roomTick(E,t){var s=t*.001,R=E.room,k=.075;
   var y=sp.y;if(kk=="duck"){m.g.rotation.y=-.55;y+=Math.sin(s*1.8)*.06;m.g.rotation.z=Math.sin(s*1.3)*.06;m.g.rotation.x=Math.sin(s*1.7)*.05}
   if(E.focus==kk)y+=Math.sin(E.hop*Math.PI)*.35;m.g.position.y=y});
  E.hop=Math.max(0,E.hop-.035);
- R.wat.position.y=.96+Math.sin(s*1.8)*.015;R.foam.forEach(function(f,i){f.position.y=1.0+Math.sin(s*2+i)*.03});decoTick(E,s);
+ R.wat.position.y=.96+Math.sin(s*1.8)*.015;R.foam.forEach(function(f,i){f.position.y=1.0+Math.sin(s*2+i)*.03});decoTick(E,s);santaTick(E,s);
  R.light.intensity+=((E.focus=="vip"?1.6:0)-R.light.intensity)*.06;lampTick(E);
  try{E.R.render(E.S,E.C)}catch(e){}}
 function showShape(E,shape,opt){
@@ -1069,7 +1126,7 @@ $("send").onclick=async function(){
    if(SB){for(var i=0;i<PH.length;i++){try{paths.push(await api.uploadPhoto(PH[i].blob))}catch(er){warn=true}}}
    else thumbs=PH.map(function(x){return x.thumb})}
   var t=totals();
-  var r=await api.createOrder({name:n,phone:p,address:a,wanted:selD+"T"+selT,comment:$("cm").value.trim(),
+  var xmc=(ld("xmas","")==mskDay()&&t.total>=XMAS.min)?" "+XMAS.mark:"";var r=await api.createOrder({name:n,phone:p,address:a,wanted:selD+"T"+selT,comment:($("cm").value.trim()+xmc).trim(),
    lines:CART.lines.map(function(l){var f=linfo(l);return{n:f.it.n,size:f.pf?(l.txt||l.sz).slice(0,40):l.sz,qty:l.qty,dirty:!!l.dirty,two:!!l.two,pf:f.pf,price:f.t}}),
    extras:CART.ex.concat(CART.out?["За пределами города"]:[]),photos:paths,thumbs:thumbs,price:t.total,discount:t.d});
   lastSend=Date.now();sv("mine",{id:r.id,num:r.num});if(t.d)rm("gm");
