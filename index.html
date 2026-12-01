@@ -721,7 +721,7 @@ var stE0=null;function buildRoom(E){
  if(spots.sofa&&spots.vip){var sb=new THREE.Box3().setFromObject(spots.sofa.m.g),ss=V3(),sc=V3();sb.getSize(ss);sb.getCenter(sc);
   var vg=spots.vip.m.g,vb=new THREE.Box3().setFromObject(vg),vs=V3();vb.getSize(vs);var f=(ss.x*.26)/Math.max(.01,vs.x);vg.scale.multiplyScalar(f);
   E.S.updateMatrixWorld(true);vb=new THREE.Box3().setFromObject(vg);var vc=V3();vb.getCenter(vc);
-  var seatY=sb.min.y+(sb.max.y-sb.min.y)*.62;vg.position.x+=(sc.x+ss.x*.27)-vc.x;vg.position.z+=(sc.z+ss.z*.12)-vc.z;vg.position.y+=seatY-vb.min.y;spots.vip.y=vg.position.y;
+  var seatY=sb.min.y+(sb.max.y-sb.min.y)*.62;vg.position.x+=(sc.x+ss.x*.17)-vc.x;vg.position.z+=(sc.z+ss.z*.12)-vc.z;vg.position.y+=seatY-vb.min.y;spots.vip.y=vg.position.y;
   gl.position.set(vg.position.x,seatY+2,vg.position.z+1.2);E.S.updateMatrixWorld(true)}
  Object.keys(spots).forEach(function(k){var b=new THREE.Box3().setFromObject(spots[k].m.g),c=V3(),z=V3();b.getCenter(c);b.getSize(z);spots[k].c=c;spots[k].r=Math.max(z.x,z.y,z.z)});
  E.room={g:g,spots:spots,light:gl,foam:foam,wat:wat};buildDeco(E,g);buildSanta(E,g);
@@ -945,7 +945,7 @@ function drawSleigh(c,x,y,k,t){c.save();c.translate(x,y);c.scale(k,k);c.lineCap=
  c.strokeStyle="#d4a017";c.lineWidth=2.4;c.beginPath();c.moveTo(-36,-30);c.quadraticCurveTo(-30,-16,-18,-14);c.lineTo(44,-14);c.stroke();
  c.lineWidth=3;c.beginPath();c.moveTo(-50,-10);c.quadraticCurveTo(-56,0,-44,2);c.lineTo(50,2);c.quadraticCurveTo(60,2,58,-6);c.moveTo(-20,-8);c.lineTo(-20,2);c.moveTo(30,-8);c.lineTo(30,2);c.stroke();
  c.restore()}
-function santaTime(){if(/[?&]santa=1/.test(location.search))return true;var h,m;try{var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Moscow"}));h=d.getHours();m=d.getMinutes()}catch(e){var u=new Date();h=(u.getUTCHours()+3)%24;m=u.getUTCMinutes()}return m>=h&&m<h+3}
+function santaTime(){if(/[?&]santa=1/.test(location.search))return true;var d=new Date(),h=d.getHours(),m=d.getMinutes();return m>=h&&m<h+3}
 function xmShow(k){var o=document.getElementById("xmo");if(!o){o=document.createElement("div");o.id="xmo";o.className="xmo";o.onclick=function(e){if(e.target===o||e.target.dataset.x)o.classList.remove("on")};document.body.appendChild(o)}
  var h;
  if(k=="poem")h='<h3>📜 Сказка Деда Мороза</h3><p class="xmp">В ночь, когда метель кружится,<br>Дед Мороз в окно стучится.<br>Он приходит не случайно —<br>Время выдаст эту тайну.<br><br>Глянь на часики, дружок:<br>Если час и если срок<br>Стали точно близнецы —<br>Значит, жди его, гонцы!<br><br>Белый след к ёлке ведёт,<br>Там подарок тихо ждёт.<br>Золотом блестит, мерцает,<br>Но не каждый день сверкает.<br><br>В день, что выбрал Дед Мороз,<br>Будет главный в год сюрприз! 🎄</p>';
