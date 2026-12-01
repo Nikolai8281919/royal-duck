@@ -801,7 +801,8 @@ function buildSanta(E,g){
  var rib=new THREE.Mesh(new THREE.TorusGeometry(.1,.02,8,16),new THREE.MeshPhongMaterial({color:0xc8102e}));rib.rotation.y=Math.PI/2;SC.add(rib);
  var shit=new THREE.Mesh(new THREE.BoxGeometry(.9,.5,.6),new THREE.MeshBasicMaterial({visible:false}));SC.add(shit);
  var sgl=new THREE.PointLight(0xfff1b8,.3,1.6);sgl.position.y=.4;SC.add(sgl);
- E.xm={S:S,G:G,glow:glow,hit:hit,ghit:ghit,ho:0,FP:FP,act:false,t0:0,SC:SC,sgl:sgl,shit:shit};S.visible=false;FP.forEach(function(f){f.visible=false;f.userData.h.visible=false});
+ var SL=[];[-3.2,3.8].forEach(function(cx){var cv=document.createElement("canvas");cv.width=512;cv.height=550;var tx=new THREE.CanvasTexture(cv);var pl=new THREE.Mesh(new THREE.PlaneGeometry(2.05,2.2),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));pl.position.set(cx,2.98,-7.345);pl.visible=false;g.add(pl);SL.push({cx:cx,ctx:cv.getContext("2d"),tx:tx,pl:pl})});
+ E.xm={SL:SL,S:S,G:G,glow:glow,hit:hit,ghit:ghit,ho:0,FP:FP,act:false,t0:0,SC:SC,sgl:sgl,shit:shit};S.visible=false;FP.forEach(function(f){f.visible=false;f.userData.h.visible=false});
  var rc=new THREE.Raycaster(),vv=new THREE.Vector2();
  E.cv.addEventListener("pointerdown",function(e){var r=E.cv.getBoundingClientRect();vv.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);rc.setFromCamera(vv,E.C);
   if(rc.intersectObject(E.xm.shit,false).length){E.drag=false;xmShow("poem")}
@@ -837,6 +838,10 @@ function hoVoice(){var c=hoCtx();if(!c||c.state!="running")return;var t=c.curren
 function santaTick(E,s){var X=E.xm;if(!X)return;X.ho=Math.max(0,X.ho-.02);X.S.position.y=Math.abs(Math.sin(X.ho*Math.PI*4))*.12;X.S.rotation.z=Math.sin(X.ho*Math.PI*6)*.05;
  X.G.position.y=Math.abs(Math.sin(s*2))*.05;if(X.sgl)X.sgl.intensity=.15+.25*(.5+.5*Math.sin(s*2.4));X.glow.intensity=.4+.4*(.5+.5*Math.sin(s*3));
  var act=santaTime();
+ if(X.SL){if(X.hoed&&(!X.fl||s>X.fl+12))X.fl=s+3;var p=X.fl?(s-X.fl)/7:-1;
+  if(p>=0&&p<=1){var wx=5.6-11*p,wy=2.72+.95*p+Math.sin(p*Math.PI*3)*.07;X.flOn=1;
+   X.SL.forEach(function(o){var u=(wx-(o.cx-1.025))*250,v=(4.08-wy)*250,on=u+280>0&&u-230<512;o.pl.visible=on;if(on){o.ctx.clearRect(0,0,512,550);drawSleigh(o.ctx,u,v,1.1,s);o.tx.needsUpdate=true}})}
+  else if(X.flOn){X.flOn=0;X.SL.forEach(function(o){o.pl.visible=false})}}
  if(act&&!X.act){X.act=true;X.t0=s+1;X.hoed=0}
  if(!act&&X.act){X.act=false}
  if(X.act&&s>=X.t0){var N=X.FP.length,st=.5;
@@ -844,6 +849,41 @@ function santaTick(E,s){var X=E.xm;if(!X)return;X.ho=Math.max(0,X.ho-.02);X.S.po
   var end=X.t0+N*st;if(!X.hoed&&s>end-.3){X.hoed=1;santaHo(E,true)}
   if(s>end+3.5){X.t0=s+40;X.hoed=0}}
  else if(!X.act)X.FP.forEach(function(f){f.visible=f.userData.h.visible=false})}
+function drawSleigh(c,x,y,k,t){c.save();c.translate(x,y);c.scale(k,k);c.lineCap="round";c.lineJoin="round";
+ // искры позади
+ for(var i=0;i<14;i++){var d=60+i*13,a=Math.max(0,1-i/14)*(.55+.45*Math.sin(t*9+i*1.7));c.globalAlpha=a;c.fillStyle=i%3?"#ffcf33":"#fff6c8";c.beginPath();c.arc(d,-18-Math.sin(i*1.3+t*4)*7-i*1.2,3.4-i*.15,0,7);c.fill()}
+ c.globalAlpha=1;
+ // олени
+ function deer(dx,ph){var g=Math.sin(t*10+ph);c.save();c.translate(dx,-42+g*2);
+  c.strokeStyle="#5a3a1c";c.lineWidth=3.2;
+  [[-14,1],[-8,-1],[10,1],[15,-1]].forEach(function(l){var sw=l[1]*g*9;c.beginPath();c.moveTo(l[0],4);c.lineTo(l[0]+sw,22);c.stroke()});
+  c.fillStyle="#8b5a2b";c.beginPath();c.ellipse(0,0,22,10,0,0,7);c.fill();
+  c.beginPath();c.moveTo(-15,-4);c.lineTo(-24,-17);c.lineTo(-17,-19);c.lineTo(-9,-6);c.fill();
+  c.beginPath();c.ellipse(-25,-20,8,5.5,-.3,0,7);c.fill();
+  c.fillStyle="#222";c.beginPath();c.arc(-32,-18,2.2,0,7);c.fill();
+  c.fillStyle="#fff";c.beginPath();c.arc(-24,-22,1.3,0,7);c.fill();c.beginPath();c.arc(21,-4,3,0,7);c.fill();
+  c.strokeStyle="#c9a36a";c.lineWidth=2;c.beginPath();c.moveTo(-23,-24);c.lineTo(-20,-36);c.moveTo(-21,-31);c.lineTo(-27,-36);c.moveTo(-20,-36);c.lineTo(-15,-40);c.moveTo(-20,-24);c.lineTo(-13,-33);c.lineTo(-9,-35);c.stroke();
+  c.strokeStyle="#c8102e";c.lineWidth=3;c.beginPath();c.moveTo(-17,-10);c.lineTo(-12,-2);c.stroke();
+  c.restore()}
+ deer(-165,0);deer(-105,1.6);
+ // вожжи
+ c.strokeStyle="#d4a017";c.lineWidth=1.6;c.beginPath();c.moveTo(-28,-42);c.quadraticCurveTo(-70,-36,-117,-50);c.moveTo(-117,-50);c.quadraticCurveTo(-140,-44,-177,-50);c.stroke();
+ // мешок
+ c.fillStyle="#7a5230";c.beginPath();c.ellipse(34,-48,17,19,.2,0,7);c.fill();c.fillStyle="#5e3e22";c.fillRect(28,-70,12,6);
+ // Дед Мороз
+ c.fillStyle="#c8102e";c.beginPath();c.ellipse(4,-46,15,17,0,0,7);c.fill();
+ c.fillStyle="#f2c7a5";c.beginPath();c.arc(2,-68,8,0,7);c.fill();
+ c.fillStyle="#fff";c.beginPath();c.ellipse(1,-60,9,8,0,0,7);c.fill();
+ c.fillStyle="#c8102e";c.beginPath();c.moveTo(-8,-73);c.quadraticCurveTo(8,-98,24,-82);c.lineTo(10,-74);c.closePath();c.fill();
+ c.fillStyle="#fff";c.beginPath();c.ellipse(2,-74,10,3.5,0,0,7);c.fill();c.beginPath();c.arc(24,-82,4,0,7);c.fill();
+ c.fillStyle="#222";c.beginPath();c.arc(-3,-69,1.3,0,7);c.fill();
+ c.strokeStyle="#c8102e";c.lineWidth=5;c.beginPath();c.moveTo(-6,-48);c.lineTo(-22,-44);c.stroke();c.fillStyle="#fff";c.beginPath();c.arc(-24,-44,3.5,0,7);c.fill();
+ // сани
+ var gr=c.createLinearGradient(0,-40,0,-6);gr.addColorStop(0,"#e0283f");gr.addColorStop(1,"#9c0b22");c.fillStyle=gr;
+ c.beginPath();c.moveTo(-34,-36);c.quadraticCurveTo(-44,-38,-42,-28);c.quadraticCurveTo(-40,-10,-24,-8);c.lineTo(44,-8);c.quadraticCurveTo(54,-10,54,-24);c.lineTo(56,-40);c.quadraticCurveTo(46,-30,30,-30);c.lineTo(-20,-30);c.closePath();c.fill();
+ c.strokeStyle="#d4a017";c.lineWidth=2.4;c.beginPath();c.moveTo(-36,-30);c.quadraticCurveTo(-30,-16,-18,-14);c.lineTo(44,-14);c.stroke();
+ c.lineWidth=3;c.beginPath();c.moveTo(-50,-10);c.quadraticCurveTo(-56,0,-44,2);c.lineTo(50,2);c.quadraticCurveTo(60,2,58,-6);c.moveTo(-20,-8);c.lineTo(-20,2);c.moveTo(30,-8);c.lineTo(30,2);c.stroke();
+ c.restore()}
 function santaTime(){if(/[?&]santa=1/.test(location.search))return true;var h,m;try{var d=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Moscow"}));h=d.getHours();m=d.getMinutes()}catch(e){var u=new Date();h=(u.getUTCHours()+3)%24;m=u.getUTCMinutes()}return m>=h&&m<h+3}
 function xmShow(k){var o=document.getElementById("xmo");if(!o){o=document.createElement("div");o.id="xmo";o.className="xmo";o.onclick=function(e){if(e.target===o||e.target.dataset.x)o.classList.remove("on")};document.body.appendChild(o)}
  var h;
