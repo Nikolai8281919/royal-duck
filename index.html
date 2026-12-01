@@ -300,9 +300,10 @@ var SB=!!(CFG.url&&CFG.key);if(SB)CFG.url=CFG.url.replace(/\/+$/,"");
 /* ======================================================================== */
 
 try{if(localStorage.getItem("theme2")!="dark")document.documentElement.setAttribute("data-theme","light")}catch(e){document.documentElement.setAttribute("data-theme","light")}
-var SHAPES={sofa:"Диван",chair:"Кресло",stool:"Стул",mat:"Матрас",rug:"Ковёр",other:"Другое (пуф)"};
+var GENSH=/[?&]gen=(1|kitchen)/.test(location.search)?"kitchen":"wardrobe";
+var SHAPES={kitchen:"Кухня",wardrobe:"Шкаф",reno:"Ремонт",sofa:"Диван",chair:"Кресло",stool:"Стул",mat:"Матрас",rug:"Ковёр",other:"Другое (пуф)"};
 function exIcon(n){n=String(n).toLowerCase();return /холод/.test(n)?"🧊":/духов/.test(n)?"🔥":/микро/.test(n)?"📡":/вытяж/.test(n)?"💨":/шкаф/.test(n)?"🗄️":/балкон/.test(n)?"🌿":/люстр/.test(n)?"💡":/окн/.test(n)?"🪟":"✨"}
-var ICON={duck:"🐥",vip:"👑",bucket:"🪣",window:"🪟",sofa:"🛋️",chair:"✨",stool:"🪟",mat:"🧶",rug:"🧶",other:"🏢",lamp:"💡"};
+var ICON={kitchen:"✨",wardrobe:"✨",reno:"🛠️",duck:"🐥",vip:"👑",bucket:"🪣",window:"🪟",sofa:"🛋️",chair:"✨",stool:"🪟",mat:"🧶",rug:"🧶",other:"🏢",lamp:"💡"};
 var KINDS={friendly:"Дружелюбный",sleepy:"Сонный диван",funny:"Озорной диван",plain:"Мебель без лица и рук"};
 var CHCOL=["#4c5058","#b9bec8","#cdbba8","#9fb3cc","#a9c6b2","#d6b3c0"];
 var ACC=["#2563eb","#8b5cf6","#2f9e7a","#f97316","#db2777","#1e2f4d"];
@@ -310,8 +311,8 @@ var DEF={brand:"Royal Duck",city:"Санкт-Петербург",phone:"",taglin
  area:"Санкт-Петербург и Ленинградская область",hours:"Работаем круглосуточно. Своё профессиональное оборудование и средства. Не понравилось — бесплатно переделаем.",
  accent:"#fccc00",trip:0,dirty:20,min:0,out:0,
  items:[{k:"vip",n:"VIP-уборка",shape:"vip",two:0,m2:[300,300],s:[["м²",0]]},
-  {k:"gen",n:"Генеральная",shape:"chair",two:0,m2:[200,200],s:[["м²",0]]},
-  {k:"rem",n:"После ремонта",shape:"bucket",two:0,m2:[200,200],s:[["м²",0]]},
+  {k:"gen",n:"Генеральная",shape:GENSH,two:0,m2:[200,200],s:[["м²",0]]},
+  {k:"rem",n:"После ремонта",shape:"reno",two:0,m2:[200,200],s:[["м²",0]]},
   {k:"keep",n:"Поддерживающая",shape:"duck",two:0,m2:[90,120],s:[["м²",0]]},
   {k:"win",n:"Окна",shape:"window",two:0,s:[["Створка",500],["Балконный блок",1500]]},
   {k:"dry",n:"Химчистка мебели",shape:"sofa",two:0,s:[["Диван 2-местный",3000],["Диван 3-местный",4000],["Угловой диван",5000],["Кресло",1500]]},
@@ -363,6 +364,7 @@ function cleanSet(d){var o={};d=(d&&typeof d=="object")?d:{};
  var it=[];(Array.isArray(d.items)?d.items:[]).forEach(function(x,i){
   if(!x||typeof x.n!="string"||!x.n.trim()||!Array.isArray(x.s))return;var s=[];
   x.s.forEach(function(z){if(Array.isArray(z)&&String(z[0]).trim()&&money(z[1])!==null)s.push([String(z[0]).trim().slice(0,40),money(z[1])])});
+  if(x.k=="gen"&&(x.shape=="chair"||x.shape=="kitchen"||x.shape=="wardrobe"))x.shape=GENSH;if(x.k=="rem"&&(x.shape=="bucket"||x.shape=="chair"))x.shape="reno";
   if(s.length)it.push({k:String(x.k||("i"+i)),n:x.n.trim().slice(0,40),shape:SHAPES[x.shape]?x.shape:"chair",s:s,two:intIn(x.two,0,100,0),photo:!!x.photo,m2:(Array.isArray(x.m2)&&money(x.m2[0])!==null&&money(x.m2[1])!==null)?[money(x.m2[0]),money(x.m2[1])]:null})});
  o.items=it.length?it:DEF.items;
  if(Array.isArray(d.ext)){o.ext=[];d.ext.forEach(function(z){if(Array.isArray(z)&&String(z[0]).trim()&&money(z[1])!==null)o.ext.push([String(z[0]).trim().slice(0,40),money(z[1])])})}else o.ext=DEF.ext;
@@ -457,7 +459,7 @@ function pillow(w,h,d,p){
  g.computeVertexNormals();return g}
 function shade(h,f){var n=parseInt(h.slice(1),16),r=Math.min(255,Math.round((n>>16)*f)),g=Math.min(255,Math.round(((n>>8)&255)*f)),b=Math.min(255,Math.round((n&255)*f));return(r<<16)|(g<<8)|b}
 function lam(c){return new THREE.MeshLambertMaterial({color:c})}
-var SCALE={duck:.95,vip:.95,bucket:1.3,window:1.15,sofa:1,chair:1.55,stool:1.75,mat:1.2,rug:1.05,other:1.6};
+var SCALE={kitchen:1,wardrobe:1,reno:1,duck:.95,vip:.95,bucket:1.3,window:1.15,sofa:1,chair:1.55,stool:1.75,mat:1.2,rug:1.05,other:1.6};
 
 function mascot(shape,o){
  var G=new THREE.Group(),meshes=[],eyes=[],hands=[],col=o.color,kind=o.kind;
@@ -559,6 +561,60 @@ function mascot(shape,o){
    [[-.35,.3],[-.55,.55],[-.2,.7]].forEach(function(b,q){P(new THREE.SphereGeometry(.08+q*.03,12,10),new THREE.MeshPhongMaterial({color:0xbfe8ff,transparent:true,opacity:.6,shininess:120}),b[0],2.3+b[1],0)})}
   [-1,1].forEach(function(sd){var eg=new THREE.Group();eg.position.set(.86,2.04,sd*.46);G.add(eg);var eb=new THREE.Mesh(new THREE.SphereGeometry(.11,20,16),new THREE.MeshPhongMaterial({color:0x111111,shininess:120,specular:0xffffff}));eb.scale.set(.8,1.1,.6);eg.add(eb);var hl=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),new THREE.MeshBasicMaterial({color:0xffffff}));hl.position.set(.03,.045,sd*.05);eg.add(hl);eyes.push(eg)});
   hand(-.1,.9,1.0,-1);hand(-.1,.9,-1.0,1)
+ }else if(shape=="kitchen"){
+  var cab=new THREE.MeshPhongMaterial({color:0xf6f2ea,shininess:40}),top=lam(0xc9b79c),chr=new THREE.MeshPhongMaterial({color:0xd7dce2,shininess:140,specular:0xffffff}),bk=new THREE.MeshPhongMaterial({color:0x1d2026,shininess:120,specular:0x888888});
+  P(new THREE.BoxGeometry(2.8,.12,1.0),lam(0x3a3d44),0,.06,-.02);
+  P(new THREE.BoxGeometry(2.8,1.45,1.1),cab,0,.845,0);
+  P(new THREE.BoxGeometry(2.92,.09,1.2),top,0,1.615,0);
+  var fr=[];
+  fr.push(P(new THREE.BoxGeometry(.64,1.22,.05),cab,-1.04,.86,.57));fr.push(P(new THREE.BoxGeometry(.64,1.22,.05),cab,-.36,.86,.57));
+  [-1.04,-.36].forEach(function(x){P(new THREE.BoxGeometry(.04,.3,.05),chr,x+(x<-.7?.24:-.24),1.2,.61)});
+  var od=P(new THREE.BoxGeometry(1.24,.86,.05),bk,.66,.72,.57);fr.push(od);
+  P(new THREE.BoxGeometry(.9,.05,.06),chr,.66,1.24,.62);
+  P(new THREE.BoxGeometry(1.24,.2,.05),lam(0xe9e4da),.66,1.43,.57);
+  for(var q=0;q<4;q++){var kn=P(new THREE.CylinderGeometry(.045,.045,.06,12),chr,.3+q*.24,1.43,.61);kn.rotation.x=Math.PI/2}
+  var ct=P(new THREE.BoxGeometry(1.2,.03,.85),bk,.66,1.675,-.02);
+  [[.38,-.22],[.94,-.22],[.38,.2],[.94,.2]].forEach(function(b,i){var r=P(new THREE.TorusGeometry(i%3?.13:.17,.018,6,26),lam(0x6b2a2a),b[0],1.695,b[1]);r.rotation.x=-Math.PI/2});
+  P(new THREE.BoxGeometry(.9,.03,.62),chr,-.7,1.668,-.02);P(new THREE.BoxGeometry(.78,.05,.5),lam(0x8f979f),-.7,1.66,-.02);
+  var fs=P(new THREE.CylinderGeometry(.04,.05,.5,10),chr,-.7,1.9,-.4);var sp2=P(new THREE.TorusGeometry(.17,.035,8,16,Math.PI),chr,-.7,2.15,-.24);sp2.rotation.y=Math.PI/2;
+  var kt=P(new THREE.SphereGeometry(.2,18,14),new THREE.MeshPhongMaterial({color:shade(col,1),shininess:90}),.94,1.86,.2);kt.scale.y=.9;
+  var kl=P(new THREE.CylinderGeometry(.05,.03,.22,8),lam(shade(col,.8)),1.16,1.88,.2);kl.rotation.z=-1;P(new THREE.TorusGeometry(.12,.025,6,16,Math.PI),lam(0x333333),.94,2.03,.2);
+  face(-.7,1.0,.62,.78);hand(-1.62,.95,.2,-1);hand(1.62,.95,.2,1);
+  G.userData.fronts=fr
+ }else if(shape=="wardrobe"){
+  var wd=lam(0xe9dcc6),wd2=lam(0xd9c8ab),mir=new THREE.MeshPhongMaterial({color:0xc9d6e2,shininess:200,specular:0xffffff}),gold=new THREE.MeshPhongMaterial({color:0xd4a017,shininess:90});
+  P(new THREE.BoxGeometry(2.7,.14,.95),lam(0x3a3d44),0,.07,0);
+  P(new THREE.BoxGeometry(2.7,4.1,1.0),wd,0,2.19,-.02);
+  P(new THREE.BoxGeometry(2.86,.12,1.1),wd2,0,4.28,0);
+  var md=P(new THREE.BoxGeometry(1.24,3.5,.05),mir,-.64,2.0,.5);
+  P(new THREE.BoxGeometry(1.32,.06,.07),gold,-.64,3.77,.51);P(new THREE.BoxGeometry(1.32,.06,.07),gold,-.64,.23,.51);
+  [-1.29,.01].forEach(function(x){P(new THREE.BoxGeometry(.06,3.6,.07),gold,x,2.0,.51)});
+  var dd=P(new THREE.BoxGeometry(1.24,3.5,.05),wd2,.64,2.0,.47);
+  P(new THREE.BoxGeometry(.05,.6,.06),gold,.1,2.0,.53);
+  P(new THREE.BoxGeometry(2.56,.04,.03),lam(0xc2b08f),0,3.95,.5);
+  var bx1=P(new THREE.BoxGeometry(.7,.36,.5),lam(shade(col,1)),-.6,4.52,-.05);var bx2=P(new THREE.BoxGeometry(.55,.3,.45),lam(0xf1e6d4),.25,4.49,0);
+  P(new THREE.BoxGeometry(.2,.04,.04),lam(0xffffff),-.6,4.6,.21);
+  face(.64,2.35,.52,.9);hand(-1.5,1.9,.2,-1);hand(1.5,1.9,.2,1);
+  G.userData.fronts=[md,dd]
+ }else if(shape=="reno"){
+  var fl=P(new THREE.BoxGeometry(2.9,.04,2.5),lam(0xc9a06e),0,.02,0);
+  [-1,0,1].forEach(function(z){P(new THREE.BoxGeometry(2.9,.005,.02),lam(0xa98250),0,.043,z*.62)});
+  var bx=P(new THREE.BoxGeometry(1.0,.78,.8),lam(0x8a6a4a),-.75,.43,-.55);
+  var film=new THREE.MeshPhongMaterial({color:0xdfeaf5,transparent:true,opacity:.55,shininess:120,specular:0xffffff,depthWrite:false});
+  var fb=P(new THREE.BoxGeometry(1.1,.86,.9),film,-.75,.45,-.55);
+  [[-.3,.88],[.25,.88]].forEach(function(w){var f2=P(new THREE.BoxGeometry(.05,.03,.92),film,-.75+w[0],w[1],-.55);f2.rotation.z=.4});
+  var al=lam(0xb8bec6),LD=new THREE.Group();LD.position.set(.75,0,-.55);G.add(LD);
+  [-1,1].forEach(function(sd){[-1,1].forEach(function(fb2){var l=new THREE.Mesh(new THREE.BoxGeometry(.06,2.05,.06),al);l.position.set(sd*.3,1.0,fb2*.28);l.rotation.x=-fb2*.17;LD.add(l);meshes.push(l)})});
+  for(var q=0;q<4;q++){var st=new THREE.Mesh(new THREE.BoxGeometry(.66,.04,.15),al);st.position.set(0,.45+q*.42,.36-q*.07);LD.add(st);meshes.push(st)}
+  var tp=new THREE.Mesh(new THREE.BoxGeometry(.7,.06,.34),lam(0xe2e5ea));tp.position.set(0,1.98,0);LD.add(tp);meshes.push(tp);
+  var can=P(new THREE.CylinderGeometry(.24,.24,.36,24),new THREE.MeshPhongMaterial({color:0xffffff,shininess:60}),.45,.22,.6);
+  P(new THREE.CylinderGeometry(.245,.245,.12,24),lam(shade(col,1)),.45,.2,.6);P(new THREE.CylinderGeometry(.21,.21,.01,24),lam(0x4a7fc0),.45,.405,.6);
+  P(new THREE.BoxGeometry(.6,.06,.42),lam(0x7d848e),1.05,.07,.35);
+  var rh=P(new THREE.CylinderGeometry(.025,.025,.55,8),lam(0xd4a017),1.0,.25,.62);rh.rotation.z=1.1;
+  var rr=P(new THREE.CylinderGeometry(.09,.09,.32,14),lam(0x4a7fc0),1.15,.14,.36);rr.rotation.x=Math.PI/2;
+  var sk=P(pillow(.55,.3,.75,.35),lam(0xd9cdb2),-.85,.17,.6);sk.rotation.y=.3;
+  face(-.75,.5,-.08,.75);hand(-1.45,.5,-.4,-1);hand(-.05,.5,-.4,1);
+  G.userData.reno=[fl,fb,can,sk]
  }else if(shape=="bucket"){
   var bl=new THREE.MeshPhongMaterial({color:shade(col,1),shininess:70}),fo=new THREE.MeshPhongMaterial({color:0xffffff,shininess:20}),sp=lam(0xfacc15);
   P(new THREE.CylinderGeometry(.85,.65,1.2,32,1,true),bl,0,.6,0);P(new THREE.CylinderGeometry(.65,.65,.05,32),bl,0,.02,0);
@@ -585,6 +641,9 @@ function mascot(shape,o){
  else if(shape=="rug")dt={on:meshes,dir:"top",n:3,tool:"vac"};
  else if(shape=="mat")dt={on:meshes.filter(function(x){return x.material===soft}),dir:"top",n:2,tool:"vac"};
  else if(shape=="chair"||shape=="sofa"||shape=="stool")dt.tool="vac";
+ else if(shape=="kitchen")dt={on:G.userData.fronts,dir:"front",n:4,tool:"sponge"};
+ else if(shape=="wardrobe")dt={on:G.userData.fronts,dir:"front",n:5,tool:"sponge",cols:[0x8d96a0,0x6b4a2b,0x9aa3ad]};
+ else if(shape=="reno")dt={on:G.userData.reno,dir:"top",n:5,tool:"vac",cols:[0xd9d5cc,0xc9c4ba,0xe4e0d8],next:{on:G.userData.reno,dir:"top",n:4,tool:"sponge",cols:[0x6e6a64,0x4a7fc0,0x8a8378]}};
  var m={g:root,body:G,meshes:meshes,eyes:eyes,hands:hands,sc:sc,dt:dt,
   update:function(t){
    var s=t*.001,blink=(s%3.4)>3.28?.12:1;
@@ -652,7 +711,7 @@ var stE0=null;function buildRoom(E){
   if(rc.intersectObjects([hit,bulb,knob],false).length){E.drag=false;lampToggle(E)}});
  // свет: тёплая лампа над короной
  var gl=new THREE.PointLight(0xffd27a,0,6);gl.position.set(.3,3.2,-5.2);g.add(gl);
- var SP={vip:[.3,1.2,-6,.46],window:[-3.2,1.6,-7.2,.95],sofa:[.3,0,-6.15,1.05],chair:[-3.3,0,-5.9,.58],bucket:[6.9,0,1.3,.42],duck:[7.2,.56,-5.5,.75],mat:[.3,0,-3.3,1.2],stool:[0,0,1.5,1.3],rug:[0,0,0,1],other:[0,0,1.5,1.2]};
+ var SP={kitchen:[-3.3,0,-6.75,1],wardrobe:[-6.6,0,-6.95,1],reno:[6.7,0,.9,1],vip:[.3,1.2,-6,.46],window:[-3.2,1.6,-7.2,.95],sofa:[.3,0,-6.15,1.05],chair:[-3.3,0,-5.9,.58],bucket:[6.9,0,1.3,.42],duck:[7.2,.56,-5.5,.75],mat:[.3,0,-3.3,1.2],stool:[0,0,1.5,1.3],rug:[0,0,0,1],other:[0,0,1.5,1.2]};
  var shapes=[];ITEMS.forEach(function(it){if(shapes.indexOf(it.shape)<0)shapes.push(it.shape)});
  var spots={};
  shapes.forEach(function(sh,i){var p=SP[sh]||[(i-3)*2.4,0,3,1];
@@ -749,13 +808,15 @@ function musSched(){if(!MUS.on||!MUS.ctx)return;var c=MUS.ctx,Q=.3;
   MUS.t+=Q;MUS.beat++}
  while(MUS.nt<c.currentTime+1.2){var nn=JB[MUS.ni%JB.length];musNote(nn[0],MUS.nt,Math.max(.18,nn[1]*Q*.9),"square",.11);musNote(nn[0]*2,MUS.nt,.25,"sine",.08);MUS.nt+=nn[1]*Q;MUS.ni++;}}
 function roomFocus(E,shape){
- if(!E.room)return;var sp=shape&&E.room.spots[shape];
+ if(!E.room)return;if(E.m&&E.m.dt0){E.m.dt=E.m.dt0;E.m.dt0=null}var sp=shape&&E.room.spots[shape];
  if(E.dirt)E.dirt.forEach(function(d){if(d.g.parent)d.g.parent.remove(d.g)});E.dirt=[];clearTimeout(E.dt);
  if(!sp){E.focus=null;E.m=null;E.rot=.5;E.toT=V3(0,1,-1.5);E.toP=V3(0,11,18);toolShowOff();return}
  E.focus=shape;E.m=sp.m;var d=sp.r*1.55+2.2;
  E.toT=sp.c.clone();E.toT.y=Math.max(sp.c.y,.6);
  E.rot=.5;E.toP=V3(sp.c.x*.85,sp.c.y+sp.r*.55+1.3,sp.c.z+d);
  if(shape=="mat")E.toP=V3(sp.c.x+.8,sp.c.y+5.2,sp.c.z+6);
+ if(shape=="reno")E.toP=V3(sp.c.x-1.2,sp.c.y+4.6,sp.c.z+5.2);
+ if(shape=="wardrobe")E.toP=V3(sp.c.x+3.4,sp.c.y+1.6,sp.c.z+6.6);
  E.dt=setTimeout(function(){if(E.m===sp.m)addDirt(E)},950)}
 function toolShowOff(){if(TOOL.el)TOOL.el.className="tool idle hidden";if(TOOL.hose)TOOL.hose.style.display="none"}
 
@@ -971,6 +1032,9 @@ var LINES={
 var SL={
  duck:["Поддерживающая: полы, пыль, кухня, санузел, мусор до 5 кг.","Кря! Раз в неделю — и дома всегда порядок.","Цена 90–120 ₽ за м², зависит от состояния."],
  vip:["VIP-уборка: закреплённый клинер и персональный менеджер.","Гипоаллергенная эко-химия, униформа, бахилы, фотоотчёт.","Конфиденциально: договор о неразглашении."],
+ kitchen:["Генеральная: моем всё, что обычно не моют — духовку, плиту, фасады.","Кухня, санузел, двери, батареи, плинтусы — всё блестит.","От 3 часов работы, от 200 ₽ за м²."],
+ wardrobe:["Генеральная: моем шкафы внутри и снаружи, зеркала — без разводов.","Пыль на антресолях, плинтусы, батареи — всё блестит.","От 3 часов работы, от 200 ₽ за м²."],
+ reno:["После ремонта: сначала пылесосим строительную пыль.","Потом влажная уборка: краска, клей, цемент, затирка.","Вынесем мусор до 10 кг."],
  chair:["Генеральная: моем всё, до плинтусов и решёток вентиляции.","Кухня, санузел, двери, батареи — всё блестит.","От 3 часов работы, от 200 ₽ за м²."],
  bucket:["После ремонта: пылесосим стены и потолок.","Удаляем клей, краску, цемент и затирку.","Вынесем мусор до 10 кг."],
  window:["Мою окна, рамы, подоконники и откосы.","Балконы тоже моем.","Без разводов, гарантируем."],
@@ -987,7 +1051,7 @@ function resetView(E){if(!E)return;E.rot=.5;E.hop=1;if(E.room)roomFocus(E,null)}
 function addDirt(E){try{
  if(!E||!E.m||typeof THREE.Box3=="undefined")return;E.S.updateMatrixWorld(true);var D=E.m.dt||{on:E.m.meshes,dir:"front",n:4};
  var box=new THREE.Box3();D.on.forEach(function(o){box.expandByObject(o)});var c=new THREE.Vector3(),sz=new THREE.Vector3();box.getCenter(c);box.getSize(sz);
- var top=D.dir=="top",rc=new THREE.Raycaster(),n=0,tries=0,R=Math.max(sz.x,top?sz.z:sz.y)*(top?.09:.075),cols=[0x5a3d22,0x6b4a2b,0x4a3a2a];
+ var top=D.dir=="top",rc=new THREE.Raycaster(),n=0,tries=0,R=Math.max(sz.x,top?sz.z:sz.y)*(top?.09:.075),cols=D.cols||[0x5a3d22,0x6b4a2b,0x4a3a2a];
  while(n<D.n&&tries<60){tries++;var o,dir;
   if(top){o=new THREE.Vector3(c.x+(Math.random()-.5)*sz.x*.7,c.y+sz.y+5,c.z+(Math.random()-.5)*sz.z*.7);dir=new THREE.Vector3(0,-1,0)}
   else{o=new THREE.Vector3(c.x+(Math.random()-.5)*sz.x*.8,c.y+(Math.random()-.5)*sz.y*.75,c.z+sz.z*3+4);dir=new THREE.Vector3(0,0,-1)}
@@ -1007,7 +1071,10 @@ function rubDirt(E,x,y){try{
  var hs=RC.intersectObjects(ms,false);if(!hs.length)return false;var d=hs[0].object.userData.dd;
  d.v=Math.max(0,d.v-.34);if(TOOL.t=="vac"){var k=.15+.85*d.v;d.g.scale.set(k,k,k);d.mat.opacity=.85*(.4+.6*d.v)}else d.mat.opacity=.85*d.v;
  if(d.v<=0){d.g.visible=false;E.hop=.6;if(TOOL.t=="vac")toolSuck()}
- if(E.dirt.every(function(z){return z.v<=0})){say("Чисто! ✨ Так же чисто будет и у вас.");E.hop=1;clearTimeout(E.dt);E.dt=setTimeout(function(){if(E.m){E.dirt=[];addDirt(E)}},6000)}
+ if(E.dirt.every(function(z){return z.v<=0})){var M=E.m;
+  if(M&&M.dt&&M.dt.next&&!M.dt0){M.dt0=M.dt;M.dt=M.dt.next;E.dirt.forEach(function(z){if(z.g.parent)z.g.parent.remove(z.g)});E.dirt=[];E.hop=.8;say("Пыль собрали ✨ Теперь влажная уборка 🧽");setTimeout(function(){if(E.m===M){addDirt(E);if(E===E2&&typeof gameUpdate=="function")gameUpdate()}},500);return true}
+  if(M&&M.dt0){M.dt=M.dt0;M.dt0=null;M.fin=1}
+  say("Чисто! ✨ Так же чисто будет и у вас.");E.hop=1;clearTimeout(E.dt);E.dt=setTimeout(function(){if(E.m){E.m.fin=0;E.dirt=[];addDirt(E)}},6000)}
  return true;
 }catch(e){return false}}
 var TOOL={t:"sponge",el:null,hose:null};
@@ -1310,7 +1377,7 @@ var SPOTS=[
  {x:-1.06,y:1.215,z:.22,r:.27,top:true},{x:.05,y:1.215,z:.34,r:.23,top:true},{x:1.0,y:1.215,z:.05,r:.25,top:true},
  {x:-.7,y:1.4,z:-.735,r:.28,top:false},{x:.65,y:1.2,z:-.735,r:.22,top:false}];
 var RC=null,VV=null;
-var GSH=["sofa","chair","window","bucket","mat","stool"],GLAST="";
+var GSH=["sofa",GENSH,"window","reno","mat","stool"],GLAST="";
 function gameBuild(){
  if(!E2)return;
  var pool=GSH.filter(function(x){return x!=GLAST}),sh=pool[Math.floor(Math.random()*pool.length)];GLAST=sh;GM.sh=sh;
@@ -1328,6 +1395,7 @@ function gameUpdate(){
  var n=GM.stains.length||1,left=0;GM.stains.forEach(function(s){left+=s.v});
  if(GM.sh&&GM.sh!="sofa"&&E2&&E2.dirt){n=E2.dirt.length||1;left=E2.dirt.length?0:1;E2.dirt.forEach(function(d){left+=d.v})}
  GM.pct=Math.round((1-left/n)*100);
+ if(GM.sh=="reno"&&E2&&E2.m&&E2.m.dt){if(E2.m.fin)GM.pct=100;else if(E2.m.dt.next&&!E2.m.dt0)GM.pct=Math.round(GM.pct*.5);else if(E2.m.dt0)GM.pct=50+Math.round(GM.pct*.5)}
  if(GM.pct>=99&&left<.05)GM.pct=100;
  $("gbar").style.width=GM.pct+"%";$("gpct").textContent=GM.pct+"% чистоты";
  var T=SET.game.texts;$("gtxt").textContent=GM.done?T[3]:(GM.pct<40?T[0]:GM.pct<75?T[1]:T[2]);
