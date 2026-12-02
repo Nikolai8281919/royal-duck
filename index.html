@@ -1208,7 +1208,7 @@ function rubDirt(E,x,y){try{
  VV.set(((x-r.left)/r.width)*2-1,-((y-r.top)/r.height)*2+1);RC.setFromCamera(VV,E.C);E.S.updateMatrixWorld(true);
  var live=E.dirt.filter(function(d){return d.v>0}),ms=[];live.forEach(function(d){d.g.children.forEach(function(m){m.userData.dd=d;ms.push(m)})});
  var hs=RC.intersectObjects(ms,false);if(!hs.length)return false;var d=hs[0].object.userData.dd;
- d.v=Math.max(0,d.v-(E===E2?.15:.34));if(TOOL.t=="vac"){var k=.15+.85*d.v;d.g.scale.set(k,k,k);d.mat.opacity=.85*(.4+.6*d.v)}else d.mat.opacity=.85*d.v;
+ d.v=Math.max(0,d.v-(E===E2?.22:.34));if(TOOL.t=="vac"){var k=.15+.85*d.v;d.g.scale.set(k,k,k);d.mat.opacity=.85*(.4+.6*d.v)}else d.mat.opacity=.85*d.v;
  if(d.v<=0){d.g.visible=false;if(TOOL.t=="vac")toolSuck()}
  if(E.dirt.every(function(z){return z.v<=0})){var M=E.m;
   if(M&&M.dt&&M.dt.next&&!M.dt0){M.dt0=M.dt;M.dt=M.dt.next;var C2=M.dt.cols||[0x6e6a64,0x4a7fc0,0x8a8378];
@@ -1520,7 +1520,7 @@ var SPOTS=[
  {x:-1.06,y:1.215,z:.22,r:.27,top:true},{x:.05,y:1.215,z:.34,r:.23,top:true},{x:1.0,y:1.215,z:.05,r:.25,top:true},
  {x:-.7,y:1.4,z:-.735,r:.28,top:false},{x:.65,y:1.2,z:-.735,r:.22,top:false}];
 var RC=null,VV=null;
-var GSH=["sofa",GENSH,"window","reno","mat","stool","micro","fridge","oven"],GLAST="",APPS={micro:1,fridge:1,oven:1};
+var GSH=["sofa",GENSH,"window","mat","stool","micro","fridge","oven"],GLAST="",APPS={micro:1,fridge:1,oven:1};
 function gameBuild(){
  if(!E2)return;
  var pool=GSH.filter(function(x){return x!=GLAST}),sh=pool[Math.floor(Math.random()*pool.length)];GLAST=sh;GM.sh=sh;
@@ -1537,10 +1537,12 @@ function gameBuild(){
   m.position.set(sp.x,sp.y,sp.z);if(sp.top)m.rotation.x=-Math.PI/2;else m.rotation.y=Math.PI;
   m.userData={si:i};E2.m.body.add(m);GM.stains.push({v:1,mesh:m});GM.meshes.push(m)});
  $("gwin").classList.add("hid");gameUpdate()}
+var GNM={sofa:"диван",window:"окно",mat:"ковролин",stool:"табурет",kitchen:"кухню",wardrobe:"шкаф",micro:"микроволновку",fridge:"холодильник",oven:"духовку"};
+function gTx(t){t=String(t||"");if(GM.sh&&GNM[GM.sh])t=t.replace("отмыть диван","отмыть "+GNM[GM.sh]);if(GM.app)t=t.replace("водите пальцем по пятнам","вытаскивайте детали и оттирайте грязь");return t}
 function gameUpdate(){
  if(GM.app){var P=GM.app.parts,tot=0;P.forEach(function(p){var n=p.stains.length||1,c=0;p.stains.forEach(function(z){c+=1-z.v});var f=c/n;tot+=p.fixed?f:(p.state=="done"?1:f*.85)});
   GM.pct=Math.round(tot/P.length*100);if(P.every(function(p){return p.state=="done"}))GM.pct=100;else GM.pct=Math.min(GM.pct,99);
-  $("gbar").style.width=GM.pct+"%";$("gpct").textContent=GM.pct+"% чистоты";var T0=SET.game.texts;$("gtxt").textContent=GM.done?T0[3]:(GM.pct<40?T0[0]:GM.pct<75?T0[1]:T0[2]);
+  $("gbar").style.width=GM.pct+"%";$("gpct").textContent=GM.pct+"% чистоты";var T0=SET.game.texts;$("gtxt").textContent=gTx(GM.done?T0[3]:(GM.pct<40?T0[0]:GM.pct<75?T0[1]:T0[2]));
   if(GM.pct>=100&&!GM.done)gameWin();return}
  var n=GM.stains.length||1,left=0;GM.stains.forEach(function(s){left+=s.v});
  if(GM.sh&&GM.sh!="sofa"&&E2&&E2.dirt){n=E2.dirt.length||1;left=E2.dirt.length?0:1;E2.dirt.forEach(function(d){left+=d.v})}
@@ -1548,7 +1550,7 @@ function gameUpdate(){
  if(GM.sh=="reno"&&E2&&E2.m&&E2.m.dt){if(E2.m.fin)GM.pct=100;else if(E2.m.dt.next&&!E2.m.dt0)GM.pct=Math.round(GM.pct*.5);else if(E2.m.dt0)GM.pct=50+Math.round(GM.pct*.5)}
  if(GM.pct>=99&&left<.05)GM.pct=100;
  $("gbar").style.width=GM.pct+"%";$("gpct").textContent=GM.pct+"% чистоты";
- var T=SET.game.texts;$("gtxt").textContent=GM.done?T[3]:(GM.pct<40?T[0]:GM.pct<75?T[1]:T[2]);
+ var T=SET.game.texts;$("gtxt").textContent=gTx(GM.done?T[3]:(GM.pct<40?T[0]:GM.pct<75?T[1]:T[2]));
  if(GM.pct>=100&&!GM.done)gameWin()}
 function appRub(x,y){var E=E2,A=GM.app;if(!E||!A||GM.done)return;var r=E.cv.getBoundingClientRect();if(!r.width)return;
  if(!RC){RC=new THREE.Raycaster();VV=new THREE.Vector2()}VV.set(((x-r.left)/r.width)*2-1,-((y-r.top)/r.height)*2+1);RC.setFromCamera(VV,E.C);E.S.updateMatrixWorld(true);
@@ -1558,7 +1560,7 @@ function appRub(x,y){var E=E2,A=GM.app;if(!E||!A||GM.done)return;var r=E.cv.getB
  if(A.parts.some(function(p){return p.state=="out"}))return;
  var hits=[];A.parts.forEach(function(p){if(!p.fixed&&p.state=="in")hits.push(p.hit)});
  var h2=RC.intersectObjects(hits,false);if(h2.length){var p=h2[0].object.userData.pp;if(p&&p.state=="in"){p.state="out";$("ghint").textContent="Потрите грязь 🧽 Чем дольше трёте — тем чище!"}}}
-function appScrub(z){if(!z||z.v<=0)return;z.v=Math.max(0,z.v-.06);z.mat.opacity=.9*z.v;try{z.g.scale.set(.6+.4*z.v,.6+.4*z.v,.6+.4*z.v)}catch(e){}if(z.v<=0)z.g.visible=false;
+function appScrub(z){if(!z||z.v<=0)return;z.v=Math.max(0,z.v-.11);z.mat.opacity=.9*z.v;try{z.g.scale.set(.6+.4*z.v,.6+.4*z.v,.6+.4*z.v)}catch(e){}if(z.v<=0)z.g.visible=false;
  var p=z.p,A=GM.app;if(p&&p.stains.every(function(q){return q.v<=0})){
   if(p.fixed){p.state="done";$("ghint").textContent="Внутри чисто ✨"}
   else if(p.state=="out"){p.state="back";$("ghint").textContent="Чисто ✨ Ставим обратно…";setTimeout(function(){if(GM.app!==A)return;p.state="done";p.flash=1;
@@ -1570,7 +1572,7 @@ function rubAt(x,y){
  if(!RC){RC=new THREE.Raycaster();VV=new THREE.Vector2()}
  VV.set(((x-r.left)/r.width)*2-1,-((y-r.top)/r.height)*2+1);RC.setFromCamera(VV,E.C);E.S.updateMatrixWorld(true);
  var hs=RC.intersectObjects(E.m.meshes.concat(GM.meshes.filter(function(m){return m.visible})),false);
- if(hs.length&&hs[0].object.userData&&hs[0].object.userData.si!==undefined)scrub(hs[0].object.userData.si,.07)}
+ if(hs.length&&hs[0].object.userData&&hs[0].object.userData.si!==undefined)scrub(hs[0].object.userData.si,.1)}
 var _rubAt=rubAt;rubAt=function(x,y){if(GM.app){appRub(x,y);return}if(GM.sh&&GM.sh!="sofa"){if(rubDirt(E2,x,y)!==undefined||true)gameUpdate();return}_rubAt(x,y)};
 function gameWin(){
  var had=disc()>0;GM.done=true;if(!had)sv("gm",Date.now());if(E2)E2.hop=1;
