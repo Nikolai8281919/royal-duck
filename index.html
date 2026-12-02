@@ -168,6 +168,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
 .tool.suck{animation:suck .3s}
 @keyframes suck{50%{transform:scale(1.25)}}
 .hose{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.cltm{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:6;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(0,0,0,.16);font:600 13px/1 system-ui,-apple-system,sans-serif;color:#1d6b4f;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.cltm.hid{opacity:0}
 </style></head><body>
 <header class="hd"><div class="br" data-go="home"><span class="lg" id="lg0" style="background:none;overflow:hidden"><img src="logo-w.jpg" alt="" style="width:32px;height:32px;border-radius:10px"></span><b id="brand"></b></div>
 <nav class="nav"><a data-go="services">Услуги</a><a data-sc="how">Как это работает</a><a data-go="contacts">Связаться</a></nav>
@@ -1048,8 +1050,12 @@ function resetView(E){if(!E)return;E.rot=.5;E.hop=1;if(E.room)roomFocus(E,null)}
 
 
 /* ===== грязь на моделях: потри — станет чисто ===== */
+setInterval(function(){var st=document.querySelector(".stage");if(!st||typeof E1=="undefined"||!E1)return;var el=document.getElementById("cltm");
+ if(!el){el=document.createElement("div");el.id="cltm";el.className="cltm hid";st.appendChild(el)}
+ var M=E1.m,left=M&&M.cleanUntil?M.cleanUntil-Date.now():0;
+ if(left>0){var sec=Math.ceil(left/1000);el.textContent="✨ Чисто ещё "+Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);el.classList.remove("hid")}else el.classList.add("hid")},500);
 function addDirt(E){try{
- if(!E||!E.m||typeof THREE.Box3=="undefined")return;E.S.updateMatrixWorld(true);var D=E.m.dt||{on:E.m.meshes,dir:"front",n:4};
+ if(!E||!E.m||typeof THREE.Box3=="undefined")return;if(E===E1&&E.m.cleanUntil>Date.now()){var CM=E.m;clearTimeout(E.dt);E.dt=setTimeout(function(){if(E.m===CM){E.dirt=[];addDirt(E)}},E.m.cleanUntil-Date.now()+100);return}E.S.updateMatrixWorld(true);var D=E.m.dt||{on:E.m.meshes,dir:"front",n:4};
  var box=new THREE.Box3();D.on.forEach(function(o){box.expandByObject(o)});var c=new THREE.Vector3(),sz=new THREE.Vector3();box.getCenter(c);box.getSize(sz);
  var top=D.dir=="top",rc=new THREE.Raycaster(),n=0,tries=0,R=Math.max(sz.x,top?sz.z:sz.y)*(top?.09:.075),cols=D.cols||[0x5a3d22,0x6b4a2b,0x4a3a2a];
  while(n<D.n&&tries<60){tries++;var o,dir;
@@ -1074,7 +1080,9 @@ function rubDirt(E,x,y){try{
  if(E.dirt.every(function(z){return z.v<=0})){var M=E.m;
   if(M&&M.dt&&M.dt.next&&!M.dt0){M.dt0=M.dt;M.dt=M.dt.next;E.dirt.forEach(function(z){if(z.g.parent)z.g.parent.remove(z.g)});E.dirt=[];E.hop=.8;say("Пыль собрали ✨ Теперь влажная уборка 🧽");setTimeout(function(){if(E.m===M){addDirt(E);if(E===E2&&typeof gameUpdate=="function")gameUpdate()}},500);return true}
   if(M&&M.dt0){M.dt=M.dt0;M.dt0=null;M.fin=1}
-  say("Чисто! ✨ Так же чисто будет и у вас.");E.hop=1;clearTimeout(E.dt);E.dt=setTimeout(function(){if(E.m){E.m.fin=0;E.dirt=[];addDirt(E)}},6000)}
+  say("Чисто! ✨ Так же чисто будет и у вас.");E.hop=1;clearTimeout(E.dt);
+  if(E===E1&&M){var w=60000+Math.random()*60000;M.cleanUntil=Date.now()+w;E.dt=setTimeout(function(){if(E.m===M){M.fin=0;E.dirt=[];addDirt(E);if(E.dirt.length)say("Снова пыль 😅 Чистота любит регулярность — поддерживающая уборка раз в неделю ✨")}},w+100)}
+  else E.dt=setTimeout(function(){if(E.m){E.m.fin=0;E.dirt=[];addDirt(E)}},6000)}
  return true;
 }catch(e){return false}}
 var TOOL={t:"sponge",el:null,hose:null};
