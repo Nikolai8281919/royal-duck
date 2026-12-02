@@ -1052,7 +1052,7 @@ function resetView(E){if(!E)return;E.rot=.5;E.hop=1;if(E.room)roomFocus(E,null)}
 
 
 /* ===== грязь на моделях: потри — станет чисто ===== */
-setInterval(function(){var st=document.querySelector(".stage");if(!st||typeof E1=="undefined"||!E1)return;var el=document.getElementById("cltm");
+setInterval(function(){if(typeof E1=="undefined"||!E1||!E1.cv)return;var st=E1.cv.closest(".stage")||document.querySelector(".stage");if(!st)return;var el=document.getElementById("cltm");
  if(!el){el=document.createElement("div");el.id="cltm";el.className="cltm hid";st.appendChild(el)}
  var M=E1.m,left=M&&M.cleanUntil?M.cleanUntil-Date.now():0;
  if(left>0){var sec=Math.ceil(left/1000);el.textContent="✨ Чисто ещё "+Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);el.classList.remove("hid")}else el.classList.add("hid")},500);
@@ -1085,7 +1085,9 @@ function rubDirt(E,x,y){try{
  d.v=Math.max(0,d.v-.34);if(TOOL.t=="vac"){var k=.15+.85*d.v;d.g.scale.set(k,k,k);d.mat.opacity=.85*(.4+.6*d.v)}else d.mat.opacity=.85*d.v;
  if(d.v<=0){d.g.visible=false;E.hop=.6;if(TOOL.t=="vac")toolSuck()}
  if(E.dirt.every(function(z){return z.v<=0})){var M=E.m;
-  if(M&&M.dt&&M.dt.next&&!M.dt0){M.dt0=M.dt;M.dt=M.dt.next;E.dirt.forEach(function(z){if(z.g.parent)z.g.parent.remove(z.g)});E.dirt=[];E.hop=.8;say("Пыль собрали ✨ Теперь влажная уборка 🧽");setTimeout(function(){if(E.m===M){addDirt(E);if(E===E2&&typeof gameUpdate=="function")gameUpdate()}},500);return true}
+  if(M&&M.dt&&M.dt.next&&!M.dt0){M.dt0=M.dt;M.dt=M.dt.next;var C2=M.dt.cols||[0x6e6a64,0x4a7fc0,0x8a8378];
+   E.dirt.forEach(function(z,i){z.v=1;z.g.visible=true;z.g.scale.set(1,1,1);z.g.rotation.z+=1.3;try{z.mat.color.setHex(C2[i%C2.length])}catch(x){}z.mat.opacity=.85});
+   E.hop=.8;say("Пыль собрали ✨ Теперь влажная уборка 🧽");toolShow(E);if(E===E2&&typeof gameUpdate=="function")setTimeout(gameUpdate,0);return true}
   if(M&&M.dt0){M.dt=M.dt0;M.dt0=null;M.fin=1}
   say("Чисто! ✨ Так же чисто будет и у вас.");E.hop=1;clearTimeout(E.dt);
   if(E===E1&&M){var w=60000+Math.random()*60000;M.cleanUntil=Date.now()+w;E.dt=setTimeout(function(){if(E.m===M){M.fin=0;E.dirt=[];addDirt(E);if(E.dirt.length)say("Снова пыль 😅 Чистота любит регулярность — поддерживающая уборка раз в неделю ✨")}},w+100)}
