@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nikolai8281919.github.io/royal-duck/sitemap.xml
